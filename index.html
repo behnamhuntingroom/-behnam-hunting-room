@@ -7165,3 +7165,52 @@ header .brand .bhr-brand-emblem img{
  }
 }
 </style>
+
+
+<style id="bhr-tv-extra-height-fullscreen-final">
+/* Slightly taller desktop TV; keep the narrower width and preserve mobile sizing. */
+@media(min-width:761px){
+ .wrap.hero .bhr-primary-monogram.bhr-tv-logo{
+  transform:scaleX(.88) scaleY(1.34)!important;
+  transform-origin:top center!important;
+  margin-bottom:135px!important;
+ }
+}
+/* Let the live stream occupy the entire inner TV screen; controls float above it. */
+.wrap.hero .bhr-primary-monogram.bhr-tv-logo .bhr-tv-live-layer{
+ overflow:hidden!important;
+}
+.wrap.hero .bhr-primary-monogram.bhr-tv-logo .bhr-tv-live-layer .bhr-live-market-screen{
+ position:absolute!important;
+ inset:0!important;
+ width:100%!important;
+ height:100%!important;
+ max-width:none!important;
+ border:0!important;
+ border-radius:0!important;
+ display:block!important;
+}
+/* Channel controls remain visible as an overlay instead of taking screen space. */
+.wrap.hero .bhr-primary-monogram.bhr-tv-logo .bhr-tv-live-layer .bhr-tv-channelbar{
+ height:27px!important;
+ background:linear-gradient(90deg,rgba(10,20,26,.86),rgba(20,32,40,.72))!important;
+ backdrop-filter:blur(3px)!important;
+}
+.wrap.hero .bhr-primary-monogram.bhr-tv-logo .bhr-tv-live-layer .bhr-tv-channel-select{
+ top:0!important;
+}
+.wrap.hero .bhr-primary-monogram.bhr-tv-logo .bhr-tv-live-layer .bhr-tv-live-footer{
+ background:rgba(0,0,0,.72)!important;
+}
+@media(max-width:760px){
+ .wrap.hero .bhr-primary-monogram.bhr-tv-logo{
+  transform:none!important;
+  width:calc(100vw - 12px)!important;
+ }
+ .wrap.hero .bhr-primary-monogram.bhr-tv-logo .bhr-tv-live-layer .bhr-live-market-screen{
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+ }
+}
+</style>
