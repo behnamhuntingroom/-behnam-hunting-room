@@ -1322,7 +1322,7 @@ header nav .bhr-site-search-toggle svg{width:17px;height:17px;fill:none;stroke:c
 </header>
 <main>
 <div class="wrap hero" id="home">
-<div class="bhr-primary-monogram bhr-tv-logo" role="img" aria-label="لوگوی تلویزیونی BHR، BEHNAM HUNTING ROOM">
+<div class="bhr-primary-monogram bhr-tv-logo" role="region" aria-label="تلویزیون زنده بازارهای مالی">
 <svg class="bhr-tv-art" viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
  <defs>
   <linearGradient id="bhrTvCase" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#30302c"/><stop offset=".48" stop-color="#111211"/><stop offset="1" stop-color="#29251b"/></linearGradient>
@@ -1331,18 +1331,7 @@ header nav .bhr-site-search-toggle svg{width:17px;height:17px;fill:none;stroke:c
   <radialGradient id="bhrTvScreenGlow"><stop offset="0" stop-color="#d7b45a" stop-opacity=".22"/><stop offset="1" stop-color="#d7b45a" stop-opacity="0"/></radialGradient>
   <clipPath id="bhrTvScreenClip"><rect x="82" y="75" width="515" height="136" rx="12"/></clipPath>
  
-  <filter id="bhrTvStaticFilter" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-   <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="2" seed="7" stitchTiles="stitch">
-    <animate attributeName="seed" values="2;19;43;71;108;147;193;241;289;337;391;449" dur=".72s" repeatCount="indefinite"/>
-   </feTurbulence>
-   <feColorMatrix type="saturate" values="0"/>
-   <feComponentTransfer>
-    <feFuncR type="gamma" amplitude="1.65" exponent=".72" offset="-.18"/>
-    <feFuncG type="gamma" amplitude="1.65" exponent=".72" offset="-.18"/>
-    <feFuncB type="gamma" amplitude="1.65" exponent=".72" offset="-.18"/>
-    <feFuncA type="table" tableValues="0 .92"/>
-   </feComponentTransfer>
-  </filter>
+
  </defs>
  <g fill="none" stroke="url(#bhrTvGold)" stroke-linecap="round" stroke-linejoin="round">
   <path class="bhr-tv-antenna" stroke-width="7" d="M350 67 298 19M390 67 441 19"/>
@@ -1367,10 +1356,6 @@ header nav .bhr-site-search-toggle svg{width:17px;height:17px;fill:none;stroke:c
   </g>
   <text x="339" y="113" text-anchor="middle" fill="#f5d98d" stroke="none" font-family="Arial,sans-serif" font-size="36" font-weight="900" letter-spacing="5">BHR</text>
   <text x="339" y="134" text-anchor="middle" fill="#efe5cb" stroke="none" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="1.2">BEHNAM HUNTING ROOM</text>
-  <g clip-path="url(#bhrTvScreenClip)" class="bhr-tv-static-layer">
-   <rect x="82" y="75" width="515" height="136" fill="#fff" filter="url(#bhrTvStaticFilter)" opacity=".92"/>
-   <path d="M82 83h515M82 91h515M82 99h515M82 107h515M82 115h515M82 123h515M82 131h515M82 139h515M82 147h515M82 155h515M82 163h515M82 171h515M82 179h515M82 187h515M82 195h515M82 203h515" stroke="#090909" stroke-opacity=".2" stroke-width="1"/>
-  </g>
   <circle cx="621" cy="111" r="14" stroke-width="2"/>
   <circle cx="621" cy="111" r="5" fill="url(#bhrTvGold)" stroke="none"/>
   <circle cx="660" cy="111" r="8" stroke-width="2"/>
@@ -1379,6 +1364,7 @@ header nav .bhr-site-search-toggle svg{width:17px;height:17px;fill:none;stroke:c
   <path d="M338 225 318 239h124l-20-14M303 240h155" stroke-width="5"/>
  </g>
 </svg>
+<iframe class="bhr-live-market-screen" src="https://www.youtube.com/embed/live_stream?channel=UCIALMKvObZNtJ6AmdCLP7Lg&autoplay=1&mute=1&playsinline=1" title="پخش زنده Bloomberg Television - اخبار و بازارهای مالی" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
 </div>
 <div class="eyebrow">TRADE • LEARN • PROFIT</div>
 <h1 data-fa="اتاق شکار بهنام" data-en="BEHNAM HUNTING ROOM">اتاق شکار بهنام</h1>
@@ -6048,23 +6034,32 @@ header nav .nav-icon,header nav svg{width:13px!important;height:13px!important;f
 
 
 <style id="bhr-tv-static-and-size-update">
-/* Enlarge the hero television and move it slightly higher on desktop and mobile. */
+/* Larger physical television with an official live financial-news stream. */
 .bhr-primary-monogram{
- width:min(780px,94vw)!important;
+ width:min(980px,96vw)!important;
+ max-width:100%!important;
+ position:relative!important;
  top:-235px!important;
 }
-.bhr-tv-art{width:100%!important;height:auto!important}
-.bhr-tv-static-layer{opacity:.96;mix-blend-mode:screen}
-.bhr-tv-static-layer rect{animation:bhrTvStaticFlicker .09s steps(2,end) infinite}
-@keyframes bhrTvStaticFlicker{
- 0%,100%{opacity:.88}
- 50%{opacity:1}
+.bhr-tv-art{display:block;width:100%!important;height:auto!important}
+.bhr-live-market-screen{
+ position:absolute!important;
+ left:10.79%!important;
+ top:31.25%!important;
+ width:67.76%!important;
+ height:56.67%!important;
+ border:0!important;
+ border-radius:12px!important;
+ background:#050708!important;
+ z-index:3!important;
 }
 @media(max-width:760px){
- .bhr-primary-monogram{width:98vw!important;top:-122px!important}
-}
-@media(prefers-reduced-motion:reduce){
- .bhr-tv-static-layer rect{animation:none!important}
+ .bhr-primary-monogram{
+  width:99vw!important;
+  top:-122px!important;
+  margin-bottom:-95px!important;
+ }
+ .bhr-live-market-screen{border-radius:7px!important}
 }
 </style>
 
