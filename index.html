@@ -6002,14 +6002,23 @@ header nav .nav-icon,header nav svg{width:13px!important;height:13px!important;f
   if(!frame||!name||!open)return;
   function requestSound(){
    try{
-    const target="https://www.youtube-nocookie.com";
-    const send=()=>frame.contentWindow&&frame.contentWindow.postMessage(JSON.stringify({event:"command",func:"unMute",args:[]}),target);
-    frame.contentWindow&&frame.contentWindow.postMessage(JSON.stringify({event:"command",func:"setVolume",args:[100]}),target);
-    send();
-    frame.contentWindow&&frame.contentWindow.postMessage(JSON.stringify({event:"command",func:"playVideo",args:[]}),target);
-    window.setTimeout(send,350);
-    if(sound){sound.textContent="🔊 درخواست روشن‌کردن صدا ارسال شد";sound.classList.add("is-requested");sound.setAttribute("aria-label","درخواست روشن‌کردن صدا ارسال شد");}
-   }catch(e){if(sound)sound.textContent="برای صدا، پخش اصلی را باز کن";}
+    /* YouTube iframe is cross-origin: postMessage before its player API is ready is ignored.
+       Reload the selected stream unmuted directly from the user's click instead. */
+    const current=new URL(frame.src);
+    current.searchParams.set("autoplay","1");
+    current.searchParams.set("mute","0");
+    current.searchParams.set("controls","1");
+    current.searchParams.set("enablejsapi","1");
+    current.searchParams.set("origin",window.location.origin);
+    frame.src=current.toString();
+    if(sound){
+     sound.textContent="🔊 پخش با صدای روشن در حال بارگذاری…";
+     sound.classList.add("is-requested");
+     sound.setAttribute("aria-label","پخش با صدای روشن در حال بارگذاری");
+    }
+   }catch(e){
+    if(sound)sound.textContent="برای شنیدن صدا، پخش اصلی را باز کن";
+   }
   }
   function setChannel(key){
    const c=channels[key];if(!c)return;
