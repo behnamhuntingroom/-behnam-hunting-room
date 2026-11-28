@@ -1322,7 +1322,38 @@ header nav .bhr-site-search-toggle svg{width:17px;height:17px;fill:none;stroke:c
 </header>
 <main>
 <div class="wrap hero" id="home">
-<div class="bhr-primary-monogram" role="img" aria-label="لوگوی رسمی BEHNAM HUNTING ROOM"><img src="./LOGO.png?v=7c2d88d" alt="لوگوی رسمی BEHNAM HUNTING ROOM"></div>
+<div class="bhr-primary-monogram bhr-tv-logo" role="img" aria-label="لوگوی تلویزیونی BHR، BEHNAM HUNTING ROOM">
+<svg class="bhr-tv-art" viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+ <defs>
+  <linearGradient id="bhrTvCase" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#30302c"/><stop offset=".48" stop-color="#111211"/><stop offset="1" stop-color="#29251b"/></linearGradient>
+  <linearGradient id="bhrTvGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe6a0"/><stop offset=".52" stop-color="#d7b45a"/><stop offset="1" stop-color="#8f6825"/></linearGradient>
+  <linearGradient id="bhrTvScreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#090d0e"/><stop offset="1" stop-color="#11140f"/></linearGradient>
+  <radialGradient id="bhrTvScreenGlow"><stop offset="0" stop-color="#d7b45a" stop-opacity=".22"/><stop offset="1" stop-color="#d7b45a" stop-opacity="0"/></radialGradient>
+  <clipPath id="bhrTvScreenClip"><rect x="87" y="78" width="485" height="112" rx="12"/></clipPath>
+ </defs>
+ <g fill="none" stroke="url(#bhrTvGold)" stroke-linecap="round" stroke-linejoin="round">
+  <path class="bhr-tv-antenna" stroke-width="7" d="M350 67 298 19M390 67 441 19"/>
+  <circle fill="#f2d98b" stroke="none" cx="298" cy="19" r="5"/>
+  <circle fill="#f2d98b" stroke="none" cx="441" cy="19" r="5"/>
+  <rect x="65" y="61" width="630" height="151" rx="24" fill="url(#bhrTvCase)" stroke-width="3"/>
+  <rect x="76" y="69" width="608" height="135" rx="19" stroke="#f2d98b" stroke-opacity=".24" stroke-width="1.5"/>
+  <rect x="87" y="78" width="485" height="112" rx="12" fill="url(#bhrTvScreen)" stroke-width="2"/>
+  <g clip-path="url(#bhrTvScreenClip)" stroke="none">
+   <rect class="bhr-tv-glow" x="87" y="78" width="485" height="112" fill="url(#bhrTvScreenGlow)"/>
+   <rect class="bhr-tv-scan" x="88" y="80" width="483" height="12" fill="#f2d98b" opacity=".08"/>
+  </g>
+  <path class="bhr-tv-data" stroke="#d7b45a" stroke-opacity=".7" stroke-width="2" d="M128 174h42l14-8 15 4 15-12 17 8 15-5 17 7 17-13 15 8 17-4 16 5 16-9 17 6 17-11 16 8 16-4 17 5 17-12 18 7 19-9"/>
+  <text x="329" y="126" text-anchor="middle" fill="#f5d98d" stroke="none" font-family="Arial,sans-serif" font-size="42" font-weight="900" letter-spacing="5">BHR</text>
+  <text x="329" y="151" text-anchor="middle" fill="#efe5cb" stroke="none" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2.3">BEHNAM HUNTING ROOM</text>
+  <circle cx="621" cy="111" r="14" stroke-width="2"/>
+  <circle cx="621" cy="111" r="5" fill="url(#bhrTvGold)" stroke="none"/>
+  <circle cx="660" cy="111" r="8" stroke-width="2"/>
+  <circle cx="660" cy="111" r="3" fill="#d7b45a" stroke="none"/>
+  <circle class="bhr-tv-led" cx="621" cy="164" r="4" fill="#f2d98b" stroke="none"/>
+  <path d="M338 212 318 231h124l-20-19M303 232h155" stroke-width="5"/>
+ </g>
+</svg>
+</div>
 <div class="eyebrow">TRADE • LEARN • PROFIT</div>
 <h1 data-fa="اتاق شکار بهنام" data-en="BEHNAM HUNTING ROOM">اتاق شکار بهنام</h1>
 <p data-fa="تحلیل بازار، آموزش و بررسی سناریوهای معاملاتی با تمرکز بر طلا، نزدک و رمزارزها." data-en="Market analysis, education and trading scenarios focused on Gold, Nasdaq and Crypto.">تحلیل بازار، آموزش و بررسی سناریوهای معاملاتی با تمرکز بر طلا، نزدک و رمزارزها.</p>
@@ -5904,7 +5935,22 @@ header nav .nav-icon,header nav svg{width:13px!important;height:13px!important;f
  }
 }
 </style>
-\n<style id="bhr-left-sidebar-hunter-tools-title">\n/* Matching HUNTER TOOLS header for the existing left shortcut column. */\n#bhr-home-market-workspace .market-sidebar.bhr-home-shortcuts-sidebar>.bhr-tools-sidebar-title{\n display:block!important;box-sizing:border-box!important;width:100%!important;\n margin:0 0 12px!important;padding:12px 14px!important;text-align:center!important;\n border:1px solid rgba(55,150,255,.78)!important;border-radius:13px!important;\n color:var(--gold2)!important;font-size:16px!important;letter-spacing:1px!important;\n background:var(--card)!important;\n}\n#bhr-home-market-workspace .market-sidebar.bhr-home-shortcuts-sidebar>.bhr-tools-sidebar-title span{\n display:block!important;margin-top:3px!important;font-size:12px!important;letter-spacing:0!important;color:var(--muted)!important;\n}\n</style>\n</body>
+\n<style id="bhr-left-sidebar-hunter-tools-title">\n/* Matching HUNTER TOOLS header for the existing left shortcut column. */\n#bhr-home-market-workspace .market-sidebar.bhr-home-shortcuts-sidebar>.bhr-tools-sidebar-title{\n display:block!important;box-sizing:border-box!important;width:100%!important;\n margin:0 0 12px!important;padding:12px 14px!important;text-align:center!important;\n border:1px solid rgba(55,150,255,.78)!important;border-radius:13px!important;\n color:var(--gold2)!important;font-size:16px!important;letter-spacing:1px!important;\n background:var(--card)!important;\n}\n#bhr-home-market-workspace .market-sidebar.bhr-home-shortcuts-sidebar>.bhr-tools-sidebar-title span{\n display:block!important;margin-top:3px!important;font-size:12px!important;letter-spacing:0!important;color:var(--muted)!important;\n}\n</style>\n<style id="bhr-animated-tv-logo">
+.bhr-tv-logo{overflow:visible!important;border-radius:0!important;background:transparent!important;filter:drop-shadow(0 10px 25px rgba(215,180,90,.22))}
+.bhr-tv-art{display:block;width:100%;height:auto;overflow:visible}
+.bhr-tv-antenna{stroke-dasharray:125;animation:bhr-tv-antenna 5s ease-in-out infinite}
+.bhr-tv-glow{transform-origin:center;animation:bhr-tv-glow 3.6s ease-in-out infinite}
+.bhr-tv-scan{animation:bhr-tv-scan 3.8s ease-in-out infinite}
+.bhr-tv-data{stroke-dasharray:430;stroke-dashoffset:430;animation:bhr-tv-data 3.4s ease-in-out infinite}
+.bhr-tv-led{animation:bhr-tv-led 1.5s ease-in-out infinite}
+@keyframes bhr-tv-antenna{0%,100%{opacity:.72}50%{opacity:1}}
+@keyframes bhr-tv-glow{0%,100%{opacity:.48}50%{opacity:1}}
+@keyframes bhr-tv-scan{0%{transform:translateY(0);opacity:.02}45%{opacity:.22}100%{transform:translateY(94px);opacity:.02}}
+@keyframes bhr-tv-data{0%{stroke-dashoffset:430;opacity:.28}45%,80%{stroke-dashoffset:0;opacity:.9}100%{stroke-dashoffset:-430;opacity:.28}}
+@keyframes bhr-tv-led{0%,100%{opacity:.35}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.bhr-tv-logo *{animation:none!important}}
+</style>
+</body>
 
 <style id="bhr-file-attachment-visibility-fix">
 /* Keep attachment controls visible above generic assistant/support button styles */
