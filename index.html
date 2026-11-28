@@ -1381,6 +1381,7 @@ header nav .bhr-site-search-toggle svg{width:17px;height:17px;fill:none;stroke:c
   <option value="forex">FXStreet · فارکس</option>
   <option value="gold">Gold XAU · طلای جهانی</option>
  </select>
+ <button type="button" id="bhrTvEnableSound" class="bhr-tv-sound-btn" aria-label="فعال‌کردن صدای تلویزیون">🔊 فعال‌کردن صدا</button>
  <iframe id="bhrLiveMarketFrame" class="bhr-live-market-screen" src="https://www.youtube-nocookie.com/embed/live_stream?channel=UCEAZeUIeJs0IjQiqTCdVSIg&amp;autoplay=1&amp;mute=1&amp;playsinline=1" title="Yahoo Finance live market stream" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
  <div class="bhr-tv-live-footer"><span id="bhrTvChannelName">YAHOO FINANCE · LIVE MARKET</span><a id="bhrTvOpenChannel" href="https://www.youtube.com/@YahooFinance/live" target="_blank" rel="noopener noreferrer">بازکردن پخش اصلی ↗</a></div>
 </div>
@@ -5996,14 +5997,29 @@ header nav .nav-icon,header nav svg{width:13px!important;height:13px!important;f
   const name=document.getElementById("bhrTvChannelName");
   const open=document.getElementById("bhrTvOpenChannel");
   const select=document.getElementById("bhrTvChannelSelect");
+  const sound=document.getElementById("bhrTvEnableSound");
   const buttons=[...document.querySelectorAll(".bhr-tv-channel[data-channel]")];
   if(!frame||!name||!open)return;
+  function requestSound(){
+   try{
+    const target="https://www.youtube-nocookie.com";
+    const send=()=>frame.contentWindow&&frame.contentWindow.postMessage(JSON.stringify({event:"command",func:"unMute",args:[]}),target);
+    frame.contentWindow&&frame.contentWindow.postMessage(JSON.stringify({event:"command",func:"setVolume",args:[100]}),target);
+    send();
+    frame.contentWindow&&frame.contentWindow.postMessage(JSON.stringify({event:"command",func:"playVideo",args:[]}),target);
+    window.setTimeout(send,350);
+    if(sound){sound.textContent="🔊 درخواست روشن‌کردن صدا ارسال شد";sound.classList.add("is-requested");sound.setAttribute("aria-label","درخواست روشن‌کردن صدا ارسال شد");}
+   }catch(e){if(sound)sound.textContent="برای صدا، پخش اصلی را باز کن";}
+  }
   function setChannel(key){
    const c=channels[key];if(!c)return;
-   frame.src=c.src;frame.title=c.title;name.textContent=c.label;open.href=c.url;
+   const src=c.src+(c.src.includes("?")?"&":"?")+"enablejsapi=1&origin="+encodeURIComponent(window.location.origin);
+   frame.src=src;frame.title=c.title;name.textContent=c.label;open.href=c.url;
+   if(sound){sound.textContent="🔊 فعال‌کردن صدا";sound.classList.remove("is-requested");}
    buttons.forEach(b=>{const active=b.dataset.channel===key;b.classList.toggle("is-active",active);b.setAttribute("aria-pressed",active?"true":"false")});
    if(select&&select.value!==key)select.value=key;
   }
+  if(sound)sound.addEventListener("click",requestSound);
   buttons.forEach(b=>b.addEventListener("click",()=>setChannel(b.dataset.channel)));
   if(select)select.addEventListener("change",()=>setChannel(select.value));
   setChannel("yahoo");
@@ -7129,6 +7145,23 @@ header .brand .bhr-brand-emblem img{
  .wrap.hero .bhr-primary-monogram.bhr-tv-logo{
   transform:none!important;
   width:calc(100vw - 12px)!important;
+ }
+}
+</style>
+
+<style id="bhr-tv-sound-control-style">
+.wrap.hero .bhr-primary-monogram.bhr-tv-logo .bhr-tv-live-layer .bhr-tv-sound-btn{
+ position:absolute!important;left:5px!important;bottom:4px!important;z-index:7!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:23px!important;padding:4px 9px!important;border:1px solid #d7b45a!important;
+ border-radius:6px!important;background:rgba(12,24,29,.96)!important;color:#ffe6a0!important;
+ font:800 10px/1.2 Arial,sans-serif!important;cursor:pointer!important;white-space:nowrap!important;
+ box-shadow:0 1px 8px rgba(0,0,0,.45)!important;pointer-events:auto!important;
+}
+.bhr-tv-sound-btn.is-requested{border-color:#6ccf9b!important;color:#baf5d0!important}
+@media(max-width:760px){
+ .wrap.hero .bhr-primary-monogram.bhr-tv-logo .bhr-tv-live-layer .bhr-tv-sound-btn{
+  left:3px!important;bottom:3px!important;min-height:19px!important;padding:2px 5px!important;font-size:8px!important;
  }
 }
 </style>
