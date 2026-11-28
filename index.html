@@ -7113,3 +7113,22 @@ header .brand .bhr-brand-emblem img{
  .bhr-tv-live-footer{font-size:6px!important;right:2px!important;bottom:1px!important;gap:4px!important}
 }
 </style>
+
+<style id="bhr-tv-taller-narrower-final">
+/* Desktop: narrower cabinet with a taller silhouette; scale the screen and frame together. */
+@media(min-width:761px){
+ .wrap.hero .bhr-primary-monogram.bhr-tv-logo{
+  width:min(1080px,calc(100vw - 40px))!important;
+  transform:scaleX(.88) scaleY(1.22)!important;
+  transform-origin:top center!important;
+  margin-bottom:80px!important;
+ }
+}
+/* Keep the existing mobile TV proportions untouched. */
+@media(max-width:760px){
+ .wrap.hero .bhr-primary-monogram.bhr-tv-logo{
+  transform:none!important;
+  width:calc(100vw - 12px)!important;
+ }
+}
+</style>
