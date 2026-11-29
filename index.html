@@ -3706,7 +3706,7 @@ if(marketSidebar){
  const shortcutsTitle=document.createElement("button");
  shortcutsTitle.type="button";
  shortcutsTitle.className="bhr-tools-sidebar-title bhr-market-watch-toggle";
- shortcutsTitle.innerHTML='MARKET WATCH <span>دیده‌بان بازار</span><b class="bhr-market-watch-chevron" aria-hidden="true">⌄</b>';
+ shortcutsTitle.innerHTML='MARKET WATCH <span>دیده‌بان بازار</span><b class="bhr-market-watch-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 9l6 6 6-6"/></svg></b>';
  shortcutsTitle.setAttribute("aria-expanded","false");
  shortcutsTitle.setAttribute("aria-controls","bhr-market-watch-items");
  shortcuts.id="bhr-market-watch-items";
@@ -7339,5 +7339,27 @@ header .brand .bhr-brand-emblem img{
 }
 @media(prefers-reduced-motion:reduce){
  #bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron{animation:none!important}
+}
+</style>
+
+
+<style id="bhr-market-watch-arrow-svg-correction">
+#bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron{
+ box-sizing:border-box!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+}
+#bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron svg{
+ display:block!important;width:21px!important;height:21px!important;
+ overflow:visible!important;transform:none!important;
+}
+#bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron svg path{
+ fill:none!important;stroke:#063d25!important;stroke-width:3.2!important;
+ stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+#bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron{
+ transform:translateY(-50%)!important;
+}
+#bhr-home-market-workspace .bhr-market-watch-toggle.is-open .bhr-market-watch-chevron{
+ transform:translateY(-50%) rotate(180deg)!important;
 }
 </style>
