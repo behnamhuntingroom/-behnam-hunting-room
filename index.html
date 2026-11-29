@@ -3879,6 +3879,25 @@ if(commandCenter){
   if(card)newsGrid.append(card);
  });
  if(newsGrid.children.length)newsPage.append(newsGrid);
+ const fedEventsSection=document.createElement("section");
+ fedEventsSection.id="bhr-fed-live-section";
+ fedEventsSection.className="bhr-fed-live-section";
+ fedEventsSection.innerHTML=`
+  <div class="bhr-fed-live-head">
+   <div><span class="bhr-fed-kicker">BHR MARKET ALERTS</span><h2>اخبار فدرال رزرو و رویدادهای حساس بازار</h2>
+   <p>زمان‌بندی رویدادهای مهم اقتصادی و دسترسی مستقیم به پخش‌ها و اطلاعیه‌های رسمی</p></div>
+   <span class="bhr-fed-live-indicator" id="bhrFedLiveGlobal"><i></i> پایش رویدادها فعال</span>
+  </div>
+  <div class="bhr-fed-official-links">
+   <a href="https://www.federalreserve.gov/live-broadcast.htm" target="_blank" rel="noopener noreferrer">مشاهده پخش رسمی فدرال رزرو</a>
+   <a href="https://www.youtube.com/@federalreserve" target="_blank" rel="noopener noreferrer">کانال رسمی فدرال رزرو در یوتیوب</a>
+   <a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener noreferrer">تقویم جلسات FOMC</a>
+  </div>
+  <div class="bhr-fed-events-title"><strong>رویدادهای مهم پیش‌رو</strong><span>به وقت تهران</span></div>
+  <div id="bhrFedEventsList" class="bhr-fed-events-list" aria-live="polite"><div class="bhr-economic-empty">در حال دریافت رویدادهای مهم بازار…</div></div>
+  <div class="bhr-fed-events-foot" id="bhrFedEventsStatus">رویدادهای بااهمیت از تقویم اقتصادی دریافت می‌شوند. نشان LIVE بر اساس زمان‌بندی رویداد فعال می‌شود.</div>
+ `;
+ newsPage.insertBefore(fedEventsSection,newsGrid);
  const oldNewsGrid=commandCenter.querySelector(":scope > .bhr-up-grid");
  if(oldNewsGrid&&!oldNewsGrid.children.length)oldNewsGrid.remove();
 }
@@ -3901,6 +3920,7 @@ if(nav){
  '<a href="#bhr-page-room" data-bhr-page="room">◈ <span>اتاق معاملاتی</span></a>'+
  '<a href="#bhr-page-academy" data-bhr-page="academy">▤ <span>آکادمی</span></a>'+
  '<a href="#bhr-page-markets" data-bhr-page="markets">⌁ <span>مرکز بازار</span></a>'+
+ '<a href="#bhr-page-news" data-bhr-page="news" class="bhr-fed-nav-link">◉ <span>اخبار فدرال رزرو</span></a>'+
  '<a href="#bhr-page-clocks" data-bhr-page="clocks">◷ <span>ساعت بازارها</span></a>'+
  '<a href="#bhr-page-tools" data-bhr-page="tools">⚙ <span>ابزارها</span></a>'+
  '<a href="#bhr-page-community" data-bhr-page="community">♧ <span>تحلیل کاربران</span></a>'+
@@ -3946,7 +3966,7 @@ function showPage(requestedKey,updateHash){
  if(nav)nav.querySelectorAll("[data-bhr-page]").forEach(a=>{if(a.dataset.bhrPage===requestedKey)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  window.scrollTo({top:0,behavior:"instant"});
  if(requestedKey==="markets"&&workspace)workspace.scrollIntoView({behavior:"smooth",block:"start"});
- document.title=(requestedKey==="markets"?"مرکز بازار":key==="home"?"اتاق شکار بهنام":({room:"اتاق معاملاتی",academy:"آکادمی آموزشی",tools:"ابزارهای ترید",community:"تحلیل کاربران",about:"درباره ما",features:"امکانات سایت",heatmap:"نقشه حرارتی بازار",assistant:"دستیار هوشمند BHR",news:"اخبار بازار",clocks:"ساعت بازارهای جهانی"}[key]))+" | BEHNAM HUNTING ROOM";
+ document.title=(requestedKey==="markets"?"مرکز بازار":key==="home"?"اتاق شکار بهنام":({room:"اتاق معاملاتی",academy:"آکادمی آموزشی",tools:"ابزارهای ترید",community:"تحلیل کاربران",about:"درباره ما",features:"امکانات سایت",heatmap:"نقشه حرارتی بازار",assistant:"دستیار هوشمند BHR",news:"اخبار فدرال رزرو و رویدادهای حساس",clocks:"ساعت بازارهای جهانی"}[key]))+" | BEHNAM HUNTING ROOM";
 }
 document.addEventListener("click",e=>{
   const link=e.target.closest("[data-bhr-page]");
@@ -4256,6 +4276,60 @@ header nav .bhr-nav-cart svg{stroke:#22c55e!important}
   const small=document.createElement("small");small.textContent=label;
   const strong=document.createElement("strong");strong.textContent=numberText(value)+(value!==null&&value!==undefined&&value!==""&&unit?" "+unitText(unit):"");
   box.append(small,strong);return box;
+ }
+ function renderFedImpactEvents(payload){
+  const host=document.getElementById("bhrFedEventsList");if(!host)return;
+  const all=Array.isArray(payload.data)?payload.data:[];
+  const important=/FOMC|Federal Funds|Federal Reserve|interest rate|rate decision|CPI|consumer price|PPI|producer price|Nonfarm|payroll|employment situation|PCE|personal consumption|GDP|gross domestic|jobless claims|ECB|European Central Bank|BoE|Bank of England|ISM|retail sales|JOLTS|Powell|central bank|نرخ بهره|فدرال|تورم|اشتغال|تولید ناخالص/i;
+  const now=Date.now(),windowMs=2*60*60*1000;
+  const events=all.filter(e=>{
+   if(!e||!e.scheduledAt)return false;
+   const ts=new Date(e.scheduledAt).getTime();if(!Number.isFinite(ts))return false;
+   const high=String(e.impact||"").toLowerCase()==="high";
+   return (high||important.test(String(e.eventName||"")))&&(ts>=now-windowMs);
+  }).sort((a,b)=>new Date(a.scheduledAt)-new Date(b.scheduledAt)).slice(0,12);
+  host.replaceChildren();
+  if(!events.length){
+   const empty=document.createElement("div");empty.className="bhr-economic-empty";
+   empty.textContent="در حال حاضر رویداد مهمی در بازه نزدیک ثبت نشده است؛ تقویم رسمی جلسات و پخش فدرال رزرو از پیوندهای بالا در دسترس است.";
+   host.append(empty);
+  }
+  const officialUrl=e=>{
+   const n=String(e.eventName||"");
+   if(/FOMC|Federal Funds|Federal Reserve|Powell|نرخ بهره|فدرال/i.test(n))return "https://www.federalreserve.gov/live-broadcast.htm";
+   if(/CPI|PPI|payroll|employment|jobless/i.test(n))return "https://www.bls.gov/schedule/news_release/";
+   if(/GDP|PCE|personal consumption/i.test(n))return "https://www.bea.gov/news/schedule";
+   if(/ECB|European Central Bank/i.test(n))return "https://www.ecb.europa.eu/press/press_conference/html/index.en.html";
+   return "https://www.federalreserve.gov/live-broadcast.htm";
+  };
+  events.forEach(e=>{
+   const card=document.createElement("article");card.className="bhr-fed-event";
+   const top=document.createElement("div");top.className="bhr-fed-event-top";
+   const title=document.createElement("strong");title.textContent=translate(e.eventName);
+   const badge=document.createElement("span");badge.className="bhr-fed-event-badge";
+   const time=document.createElement("div");time.className="bhr-fed-event-time";
+   const delta=new Date(e.scheduledAt).getTime()-Date.now();
+   const live=delta<=10*60*1000&&delta>=-75*60*1000;
+   if(live){badge.textContent="LIVE";badge.classList.add("is-live");time.textContent=delta>0?"شروع رویداد تا کمتر از ۱۰ دقیقه دیگر":"در بازه زمانی برگزاری رویداد";}
+   else if(delta>0){badge.textContent=String(e.impact||"").toLowerCase()==="high"?"اهمیت زیاد":"رویداد پیش‌رو";time.textContent="شروع در "+(delta<60*60*1000?Math.ceil(delta/60000)+" دقیقه":Math.floor(delta/3600000)+" ساعت و "+Math.ceil((delta%3600000)/60000)+" دقیقه");}
+   else{badge.textContent="در انتظار نتیجه";time.textContent="زمان اعلام‌شده: "+dateText(e.scheduledAt);}
+   const meta=document.createElement("span");meta.className="bhr-fed-event-meta";meta.textContent=(e.currency||e.country||"بازار جهانی")+" · "+dateText(e.scheduledAt);
+   top.append(title,badge);card.append(top,time,meta);
+   const link=document.createElement("a");link.className="bhr-fed-event-link";link.href=officialUrl(e);link.target="_blank";link.rel="noopener noreferrer";
+   link.textContent=/FOMC|Federal Funds|Federal Reserve|Powell|نرخ بهره|فدرال/i.test(String(e.eventName||""))?"ورود به پخش رسمی فدرال رزرو":"مشاهده منبع رسمی رویداد";
+   card.append(link);host.append(card);
+  });
+  renderFedImpactEvents(payload);
+  const updated=payload.updatedAt?new Date(payload.updatedAt):null;
+  const stamp=updated&&!Number.isNaN(updated.getTime())?new Intl.DateTimeFormat("fa-IR",{dateStyle:"short",timeStyle:"short",timeZone:"Asia/Tehran"}).format(updated):"نامشخص";
+  const status=document.getElementById("bhrFedEventsStatus");
+  if(status)status.textContent="آخرین دریافت تقویم: "+stamp+" · منبع رایگان ممکن است حدود یک ساعت تأخیر داشته باشد؛ LIVE نشان‌دهنده بازه زمانی برنامه‌ریزی‌شده است، نه تأیید زنده‌بودن پخش.";
+  const global=document.getElementById("bhrFedLiveGlobal");
+  if(global){
+   const anyLive=events.some(e=>{const d=new Date(e.scheduledAt).getTime()-Date.now();return d<=10*60*1000&&d>=-75*60*1000;});
+   global.classList.toggle("is-live",anyLive);
+   global.innerHTML=anyLive?"<i></i> رویداد مهم LIVE":"<i></i> پایش رویدادها فعال";
+  }
  }
  function renderCalendar(payload){
   const host=document.getElementById("bhrEconomicCalendar");if(!host)return;
@@ -6074,6 +6148,43 @@ header nav .nav-icon,header nav svg{width:13px!important;height:13px!important;f
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
 </script>
+<style id="bhr-fed-live-events-style">
+#bhr-fed-live-section{margin:0 0 22px;padding:22px;border:1px solid rgba(73,174,229,.38);border-radius:20px;background:linear-gradient(145deg,rgba(9,27,48,.98),rgba(13,20,37,.98));box-shadow:0 12px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.05);color:#eaf3ff}
+#bhr-fed-live-section .bhr-fed-live-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+#bhr-fed-live-section .bhr-fed-kicker{font-size:10px;letter-spacing:2px;color:#68c9ff;font-weight:900}
+#bhr-fed-live-section h2{margin:6px 0 5px;font-size:clamp(18px,2vw,25px);color:#f4d58a}
+#bhr-fed-live-section p{margin:0;color:#aebfd2;font-size:13px;line-height:1.9}
+#bhr-fed-live-section .bhr-fed-live-indicator{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(89,203,157,.35);border-radius:999px;color:#8ce7b9;background:rgba(22,101,66,.18);font-size:11px;font-weight:900;white-space:nowrap}
+#bhr-fed-live-section .bhr-fed-live-indicator i{width:8px;height:8px;border-radius:50%;background:#43d18b;box-shadow:0 0 10px #43d18b}
+#bhr-fed-live-section .bhr-fed-live-indicator.is-live{color:#fff;background:rgba(190,25,38,.22);border-color:#ff4658;box-shadow:0 0 16px rgba(255,45,65,.2)}
+#bhr-fed-live-section .bhr-fed-live-indicator.is-live i{background:#ff354d;box-shadow:0 0 12px #ff354d;animation:bhrFedPulse 1s infinite}
+#bhr-fed-live-section .bhr-fed-official-links{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0;padding-bottom:17px;border-bottom:1px solid rgba(148,163,184,.16)}
+#bhr-fed-live-section .bhr-fed-official-links a,#bhr-fed-live-section .bhr-fed-event-link{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border-radius:10px;border:1px solid rgba(87,174,224,.35);background:rgba(22,69,104,.34);color:#9cddff;text-decoration:none;font-size:12px;font-weight:800}
+#bhr-fed-live-section .bhr-fed-official-links a:hover,#bhr-fed-live-section .bhr-fed-event-link:hover{background:rgba(33,105,150,.42);border-color:#73cfff}
+#bhr-fed-live-section .bhr-fed-events-title{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 0 12px}
+#bhr-fed-live-section .bhr-fed-events-title strong{color:#f2d48b;font-size:15px}
+#bhr-fed-live-section .bhr-fed-events-title span{color:#91a6bd;font-size:10px}
+#bhr-fed-live-section .bhr-fed-events-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#bhr-fed-live-section .bhr-fed-event{min-width:0;padding:14px;border-radius:13px;border:1px solid rgba(113,153,190,.22);background:linear-gradient(140deg,rgba(24,45,69,.78),rgba(14,27,45,.92))}
+#bhr-fed-live-section .bhr-fed-event-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+#bhr-fed-live-section .bhr-fed-event-top strong{font-size:13px;line-height:1.9;color:#edf5ff}
+#bhr-fed-live-section .bhr-fed-event-badge{flex:0 0 auto;padding:4px 8px;border-radius:999px;background:rgba(245,158,11,.13);color:#ffd27a;font-size:9px;font-weight:900}
+#bhr-fed-live-section .bhr-fed-event-badge.is-live{background:#c91f35;color:#fff;box-shadow:0 0 13px rgba(255,44,65,.45);animation:bhrFedPulse 1s infinite}
+#bhr-fed-live-section .bhr-fed-event-time{margin:8px 0 3px;color:#9bd9ff;font-size:12px;font-weight:900}
+#bhr-fed-live-section .bhr-fed-event-meta{display:block;color:#94a9bf;font-size:10px;line-height:1.8}
+#bhr-fed-live-section .bhr-fed-event-link{margin-top:10px;padding:7px 10px;font-size:10px}
+#bhr-fed-live-section .bhr-fed-events-foot{margin-top:13px;color:#8ea2b8;font-size:10px;line-height:1.9}
+header .bhr-main-nav>a.bhr-fed-nav-link{border-color:rgba(89,190,255,.55)!important;color:#b9e7ff!important;background:linear-gradient(145deg,rgba(18,76,111,.95),rgba(10,34,57,.98))!important}
+@keyframes bhrFedPulse{0%,100%{opacity:1}50%{opacity:.55}}
+@media(max-width:760px){
+ #bhr-fed-live-section{padding:15px;margin-bottom:16px;border-radius:15px}
+ #bhr-fed-live-section .bhr-fed-live-head{display:block}
+ #bhr-fed-live-section .bhr-fed-live-indicator{margin-top:12px}
+ #bhr-fed-live-section .bhr-fed-official-links{display:grid;grid-template-columns:1fr}
+ #bhr-fed-live-section .bhr-fed-official-links a{width:100%;box-sizing:border-box}
+ #bhr-fed-live-section .bhr-fed-events-list{grid-template-columns:minmax(0,1fr)}
+}
+</style>
 </body>
 
 <style id="bhr-file-attachment-visibility-fix">
