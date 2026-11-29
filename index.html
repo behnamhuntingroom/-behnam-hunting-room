@@ -7304,3 +7304,40 @@ header .brand .bhr-brand-emblem img{
  to{opacity:1;transform:translateY(0)}
 }
 </style>
+
+
+<style id="bhr-market-watch-green-arrow-highlight">
+#bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron{
+ width:38px!important;height:38px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ right:12px!important;top:50%!important;
+ border-radius:50%!important;
+ color:#062c1b!important;
+ font-size:25px!important;font-weight:1000!important;
+ line-height:1!important;
+ background:linear-gradient(145deg,#8dffc2 0%,#24d878 48%,#07994d 100%)!important;
+ border:2px solid rgba(190,255,218,.95)!important;
+ box-shadow:0 3px 0 #056b39,0 5px 13px rgba(0,220,112,.42),inset 0 2px 4px rgba(255,255,255,.65)!important;
+ text-shadow:0 1px 0 rgba(255,255,255,.35)!important;
+ transition:transform .2s ease,box-shadow .2s ease!important;
+ animation:bhrMarketWatchArrowPulse 2s ease-in-out infinite;
+}
+#bhr-home-market-workspace .bhr-market-watch-toggle.is-open .bhr-market-watch-chevron{
+ transform:translateY(-50%) rotate(180deg)!important;
+}
+#bhr-home-market-workspace .bhr-market-watch-toggle:focus-visible .bhr-market-watch-chevron{
+ outline:2px solid #b8ffd4!important;outline-offset:4px!important;
+}
+@keyframes bhrMarketWatchArrowPulse{
+ 0%,100%{box-shadow:0 3px 0 #056b39,0 5px 13px rgba(0,220,112,.35),inset 0 2px 4px rgba(255,255,255,.65)}
+ 50%{box-shadow:0 3px 0 #056b39,0 6px 19px rgba(0,255,128,.65),inset 0 2px 5px rgba(255,255,255,.75)}
+}
+@media(max-width:760px){
+ #bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron{
+  width:36px!important;height:36px!important;right:9px!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron{animation:none!important}
+}
+</style>
