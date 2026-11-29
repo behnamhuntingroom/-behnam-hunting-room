@@ -7363,3 +7363,55 @@ header .brand .bhr-brand-emblem img{
  transform:translateY(-50%) rotate(180deg)!important;
 }
 </style>
+
+
+<style id="bhr-market-watch-pillow-button">
+/* Soft, inflated green cushion with a visible squash when pressed. */
+#bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron{
+ width:44px!important;height:42px!important;
+ border-radius:46% 54% 43% 57% / 53% 46% 54% 47%!important;
+ background:
+  radial-gradient(ellipse at 31% 22%,rgba(255,255,255,.92) 0%,rgba(255,255,255,.38) 17%,transparent 39%),
+  linear-gradient(150deg,#a5ffd0 0%,#42e98e 42%,#0ba653 78%,#08783f 100%)!important;
+ border:1px solid rgba(220,255,235,.98)!important;
+ box-shadow:
+  0 5px 0 #056b39,
+  0 8px 15px rgba(0,190,91,.30),
+  inset 0 3px 5px rgba(255,255,255,.82),
+  inset 0 -4px 7px rgba(0,91,46,.25)!important;
+ transition:transform .16s cubic-bezier(.2,.8,.25,1),box-shadow .16s ease,border-radius .16s ease!important;
+ animation:bhrPillowFloat 2.8s ease-in-out infinite!important;
+}
+#bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron svg{
+ width:20px!important;height:20px!important;
+ filter:drop-shadow(0 1px 0 rgba(255,255,255,.32));
+}
+#bhr-home-market-workspace .bhr-market-watch-toggle:active .bhr-market-watch-chevron{
+ transform:translateY(calc(-50% + 4px)) scaleX(1.12) scaleY(.76)!important;
+ border-radius:50%!important;
+ box-shadow:
+  0 1px 0 #056b39,
+  0 2px 5px rgba(0,130,65,.25),
+  inset 0 4px 7px rgba(0,75,38,.22),
+  inset 0 -1px 3px rgba(255,255,255,.58)!important;
+ animation:none!important;
+}
+#bhr-home-market-workspace .bhr-market-watch-toggle.is-open .bhr-market-watch-chevron{
+ transform:translateY(-50%) rotate(180deg)!important;
+}
+#bhr-home-market-workspace .bhr-market-watch-toggle.is-open:active .bhr-market-watch-chevron{
+ transform:translateY(calc(-50% + 4px)) rotate(180deg) scaleX(1.12) scaleY(.76)!important;
+}
+@keyframes bhrPillowFloat{
+ 0%,100%{box-shadow:0 5px 0 #056b39,0 8px 15px rgba(0,190,91,.26),inset 0 3px 5px rgba(255,255,255,.82),inset 0 -4px 7px rgba(0,91,46,.25)}
+ 50%{box-shadow:0 5px 0 #056b39,0 10px 18px rgba(0,220,105,.38),inset 0 4px 6px rgba(255,255,255,.9),inset 0 -4px 7px rgba(0,91,46,.22)}
+}
+@media(max-width:760px){
+ #bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron{
+  width:42px!important;height:40px!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron{animation:none!important}
+}
+</style>
