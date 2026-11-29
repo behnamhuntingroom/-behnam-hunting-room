@@ -2318,6 +2318,36 @@ header .bhr-sun-letters{transform:translateZ(12px);text-shadow:0 1px 0 #8d6420,0
    transform:none!important;
  }
 }
+
+/* Ultra-compact MARKET FINDER: one-line symbol entry */
+#bhr-home-market-workspace .market-main .market-search{
+ width:min(100%,390px)!important;
+ max-width:390px!important;
+ padding:5px 8px!important;
+ margin:0 auto 8px!important;
+ border-radius:10px!important;
+}
+#bhr-home-market-workspace .market-main .search-heading{display:none!important}
+#bhr-home-market-workspace .market-main .search-box{
+ display:flex!important;align-items:center!important;flex-wrap:nowrap!important;
+ gap:5px!important;padding:2px 5px!important;margin:0!important;
+ border-radius:8px!important;
+}
+#bhr-home-market-workspace .market-main .search-icon{font-size:17px!important}
+#bhr-home-market-workspace .market-main .search-box input{
+ min-width:0!important;padding:5px 2px!important;font-size:12px!important;
+}
+#bhr-home-market-workspace .market-main .search-box button{
+ flex:0 0 auto!important;padding:6px 9px!important;font-size:11px!important;
+}
+#bhr-home-market-workspace .market-main .market-search-result{
+ margin:2px 2px 0!important;font-size:9px!important;line-height:1.35!important;
+}
+@media(max-width:1050px){
+ #bhr-home-market-workspace .market-main .market-search{
+  width:100%!important;max-width:100%!important;padding:5px 7px!important;
+ }
+}
 </style>
 <section id="bhr-method" aria-labelledby="bhr-method-title">
  <div class="bhr-method-kicker">THE SIGNATURE TRADING APPROACH OF BEHNAM HUNTING ROOM</div>
