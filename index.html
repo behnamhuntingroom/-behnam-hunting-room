@@ -7268,19 +7268,18 @@ header .brand .bhr-brand-emblem img{
 
 
 <style id="bhr-tv-square-shape-final">
-/* Desktop TV logo: make the visible cabinet approximately square. */
-@media(min-width:761px){
- .wrap.hero .bhr-primary-monogram.bhr-tv-logo{
-  transform:scaleX(.88) scaleY(2.8)!important;
+/* Make the wide 760x240 TV artwork nearly square on both desktop and mobile. */
+.wrap.hero .bhr-primary-monogram.bhr-tv-logo{
+  transform:scaleX(.88) scaleY(3.16)!important;
   transform-origin:top center!important;
-  margin-bottom:749px!important;
- }
+  margin-bottom:872px!important;
 }
-/* Preserve the existing mobile appearance. */
 @media(max-width:760px){
  .wrap.hero .bhr-primary-monogram.bhr-tv-logo{
-  transform:none!important;
   width:calc(100vw - 12px)!important;
+  transform:scaleY(3.16)!important;
+  transform-origin:top center!important;
+  margin-bottom:179px!important;
  }
 }
 </style>
