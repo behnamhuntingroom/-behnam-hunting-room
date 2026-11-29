@@ -4277,8 +4277,11 @@ header nav .bhr-nav-cart svg{stroke:#22c55e!important}
   const strong=document.createElement("strong");strong.textContent=numberText(value)+(value!==null&&value!==undefined&&value!==""&&unit?" "+unitText(unit):"");
   box.append(small,strong);return box;
  }
+ let bhrFedImpactPayload=null,bhrFedImpactTimerStarted=false;
  function renderFedImpactEvents(payload){
   const host=document.getElementById("bhrFedEventsList");if(!host)return;
+  bhrFedImpactPayload=payload;
+  if(!bhrFedImpactTimerStarted){bhrFedImpactTimerStarted=true;setInterval(()=>{if(bhrFedImpactPayload)renderFedImpactEvents(bhrFedImpactPayload);},30000);}
   const all=Array.isArray(payload.data)?payload.data:[];
   const important=/FOMC|Federal Funds|Federal Reserve|interest rate|rate decision|CPI|consumer price|PPI|producer price|Nonfarm|payroll|employment situation|PCE|personal consumption|GDP|gross domestic|jobless claims|ECB|European Central Bank|BoE|Bank of England|ISM|retail sales|JOLTS|Powell|central bank|نرخ بهره|فدرال|تورم|اشتغال|تولید ناخالص/i;
   const now=Date.now(),windowMs=2*60*60*1000;
@@ -4319,7 +4322,6 @@ header nav .bhr-nav-cart svg{stroke:#22c55e!important}
    link.textContent=/FOMC|Federal Funds|Federal Reserve|Powell|نرخ بهره|فدرال/i.test(String(e.eventName||""))?"ورود به پخش رسمی فدرال رزرو":"مشاهده منبع رسمی رویداد";
    card.append(link);host.append(card);
   });
-  renderFedImpactEvents(payload);
   const updated=payload.updatedAt?new Date(payload.updatedAt):null;
   const stamp=updated&&!Number.isNaN(updated.getTime())?new Intl.DateTimeFormat("fa-IR",{dateStyle:"short",timeStyle:"short",timeZone:"Asia/Tehran"}).format(updated):"نامشخص";
   const status=document.getElementById("bhrFedEventsStatus");
@@ -4360,6 +4362,7 @@ header nav .bhr-nav-cart svg{stroke:#22c55e!important}
   attribution.textContent="منبع: Helious · نسخه رایگان با حدود یک ساعت تأخیر؛ زمان رویدادها به وقت تهران. ";
   const link=document.createElement("a");link.href="https://helious.io/developers/economic-calendar-api/";link.target="_blank";link.rel="noopener noreferrer";link.textContent="مستندات منبع داده";attribution.append(link);
   host.replaceChildren(list,attribution);
+  renderFedImpactEvents(payload);
   const updated=payload.updatedAt?new Date(payload.updatedAt):null;
   const updatedText=updated&&!Number.isNaN(updated.getTime())?new Intl.DateTimeFormat("fa-IR",{dateStyle:"short",timeStyle:"short",timeZone:"Asia/Tehran"}).format(updated):"نامشخص";
   update("bhrCalendarStatus","تقویم Helious بارگذاری شد؛ آخرین دریافت: "+updatedText+" (تهران) · تأخیر منبع: حدود یک ساعت"+(payload.stale?"؛ نمایش نسخه ذخیره‌شده":""));
