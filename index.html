@@ -3651,13 +3651,14 @@ if(marketSidebar){
  shortcutsTitle.innerHTML='MARKET WATCH <span>دیده‌بان بازار</span><b class="bhr-market-watch-chevron" aria-hidden="true">⌄</b>';
  shortcutsTitle.setAttribute("aria-expanded","false");
  shortcutsTitle.setAttribute("aria-controls","bhr-market-watch-items");
- shortcuts.append(...[]);
  shortcuts.id="bhr-market-watch-items";
  shortcuts.hidden=true;
+ shortcuts.style.setProperty("display","none","important");
  shortcutsTitle.addEventListener("click",()=>{
   const isOpen=shortcutsTitle.getAttribute("aria-expanded")==="true";
   shortcutsTitle.setAttribute("aria-expanded",String(!isOpen));
   shortcuts.hidden=isOpen;
+  shortcuts.style.setProperty("display",isOpen?"none":"grid","important");
   shortcutsTitle.classList.toggle("is-open",!isOpen);
  });
  marketSidebar.insertBefore(shortcutsTitle,shortcuts);
