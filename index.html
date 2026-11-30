@@ -3809,10 +3809,10 @@ if(searchToggle&&!$("bhrSiteSearchPanel")){
 <script type="module" src="./supabase-client.js"></script>
 
 <style id="bhr-home-logo-final-fix">
-/* Keep the home hero in normal flow so its copy stays clear of the page heading */
+/* Pull the home hero closer to its page heading without overlapping the tagline */
 #bhr-page-home > .hero{
-  padding-top:6px!important;
-  margin-top:0!important;
+  padding-top:0!important;
+  margin-top:-24px!important;
 }
 /* Keep the home logo image below its heading on mobile; desktop positioning stays intact */
 @media(max-width:600px){
