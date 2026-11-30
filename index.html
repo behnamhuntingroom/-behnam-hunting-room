@@ -7589,3 +7589,32 @@ header .brand .bhr-brand-emblem img{
   }
 }
 </style>
+
+
+<style id="bhr-stable-collapsible-sidebars">
+/* Desktop: keep both side columns at a fixed height so opening or
+   collapsing their lists cannot resize the workspace row or shift
+   the central page content. Scroll long sidebar contents internally. */
+@media (min-width: 1051px) {
+  #bhr-home-market-workspace {
+    align-items: start !important;
+    grid-auto-rows: minmax(0, 1fr) !important;
+  }
+  #bhr-home-market-workspace > .market-sidebar.bhr-home-shortcuts-sidebar,
+  #bhr-home-market-workspace > .bhr-tools-sidebar {
+    height: min(70vh, 640px) !important;
+    min-height: min(420px, calc(100vh - 140px)) !important;
+    max-height: calc(100vh - 140px) !important;
+    box-sizing: border-box !important;
+    align-self: start !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    scrollbar-gutter: stable !important;
+  }
+  #bhr-home-market-workspace > .market-sidebar.bhr-home-shortcuts-sidebar > .bhr-home-shortcuts,
+  #bhr-home-market-workspace > .bhr-tools-sidebar > .bhr-tools-list {
+    min-height: 0 !important;
+  }
+}
+</style>
