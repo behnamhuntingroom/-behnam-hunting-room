@@ -7834,10 +7834,13 @@ header .brand .bhr-brand-emblem img{
 </style>
 
 <style id="bhr-temporary-hide-market-finder">
-/* Desktop only: keep the mobile market search completely unchanged. */
-@media (min-width:1051px){
-  #bhr-home-market-workspace .market-main .market-search{
+/* Desktop only: hide Market Finder. Mobile/tablet remain unchanged. */
+/* The actual wrapper uses .market-workspace (not #bhr-home-market-workspace). */
+@media screen and (min-width:1051px){
+  .market-workspace .market-main > .market-search,
+  .market-workspace .market-main .market-search{
     display:none !important;
+    visibility:hidden !important;
   }
 }
 </style>
