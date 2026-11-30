@@ -7834,6 +7834,21 @@ header .brand .bhr-brand-emblem img{
 </style>
 
 <style id="bhr-temporary-hide-market-finder">
-<!-- TEMPORARILY HIDE MARKET FINDER UNTIL REDESIGN -->
-#bhr-home-market-workspace .market-main .market-search{display:none!important}
+/* TEMPORARILY HIDE MARKET FINDER UNTIL USER REQUESTS IT BACK */
+.market-search,
+#bhr-home-market-workspace .market-main .market-search,
+.market-search .search-heading,
+.market-search .search-box,
+.market-search .market-symbols-list,
+.market-search .market-search-result {
+  display:none !important;
+  visibility:hidden !important;
+  height:0 !important;
+  min-height:0 !important;
+  max-height:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  overflow:hidden !important;
+}
 </style>
