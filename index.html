@@ -7856,4 +7856,18 @@ header .brand .bhr-brand-emblem img{
 }
 </style>
 
-
+<style id="bhr-hide-market-finder-desktop-only">
+/* Hide the complete MARKET FINDER panel on desktop; keep mobile unchanged. */
+@media (min-width: 601px) {
+  #bhr-home-market-workspace .market-main > .market-search {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: hidden !important;
+  }
+}
+</style>
