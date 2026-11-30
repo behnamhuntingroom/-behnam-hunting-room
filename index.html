@@ -1835,8 +1835,9 @@ function searchMarket(shouldScroll = true) {
 
   const widget = document.createElement("div");
   widget.className = "tradingview-widget-container";
+  const chartHeight = chart.clientHeight || (window.innerWidth <= 760 ? 340 : 440);
   widget.style.width = "100%";
-  widget.style.height = "520px";
+  widget.style.height = chartHeight + "px";
 
   const widgetContent = document.createElement("div");
   widgetContent.className = "tradingview-widget-container__widget";
@@ -1850,7 +1851,9 @@ function searchMarket(shouldScroll = true) {
   script.async = true;
   script.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
   script.textContent = JSON.stringify({
-    autosize: true,
+    autosize: false,
+    width: "100%",
+    height: chartHeight,
     symbol: market[0],
     interval: "15",
     timezone: "Etc/UTC",
