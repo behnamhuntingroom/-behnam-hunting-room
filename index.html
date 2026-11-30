@@ -6216,6 +6216,17 @@ header .bhr-main-nav>a.bhr-fed-nav-link{border-color:rgba(89,190,255,.55)!import
 }
 </style>
 
+
+<style id="bhr-hide-advanced-heatmap-desktop-only">
+/* Hide only the advanced heatmap card in the desktop Hunter Tools sidebar.
+   Mobile markup, styles and behavior remain untouched. */
+@media (min-width:1051px){
+ #bhr-home-market-workspace .bhr-tools-sidebar .bhr-tools-list>.bhr-tool-card:nth-child(4){
+  display:none!important;
+ }
+}
+</style>
+
 </body>
 
 <style id="bhr-file-attachment-visibility-fix">
