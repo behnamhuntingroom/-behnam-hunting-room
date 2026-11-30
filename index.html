@@ -3730,7 +3730,7 @@ if(workspace&&marketSidebar){
  toolsSidebar.className="bhr-tools-sidebar";
  toolsSidebar.setAttribute("aria-label","ابزارهای اختصاصی اتاق شکار");
  toolsSidebar.innerHTML=
-  '<h2 class="bhr-tools-sidebar-title">HUNTER TOOLS <span>ابزارهای شکار</span></h2>'+
+  '<button type="button" class="bhr-tools-sidebar-title bhr-market-watch-toggle bhr-hunter-tools-toggle" aria-expanded="false" aria-controls="bhr-hunter-tools-items">HUNTER TOOLS <span>ابزارهای شکار</span><b class="bhr-market-watch-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 9l6 6 6-6"/></svg></b></button>'+
   '<div class="bhr-tools-list">'+
   '<div class="bhr-tool-card"><span>◈</span><strong>واچ‌لیست هوشمند</strong><small>پیگیری نمادهای منتخب</small></div>'+
   '<div class="bhr-tool-card"><span>◉</span><strong>هشدار قیمت</strong><small>اعلان رسیدن قیمت به سطح دلخواه</small></div>'+
@@ -3746,6 +3746,18 @@ if(workspace&&marketSidebar){
   '</div>';
 
  workspace.append(toolsSidebar);
+ const hunterToolsTitle=toolsSidebar.querySelector(".bhr-hunter-tools-toggle");
+ const hunterToolsList=toolsSidebar.querySelector(".bhr-tools-list");
+ hunterToolsList.id="bhr-hunter-tools-items";
+ hunterToolsList.hidden=true;
+ hunterToolsList.style.setProperty("display","none","important");
+ hunterToolsTitle.addEventListener("click",()=>{
+  const isOpen=hunterToolsTitle.getAttribute("aria-expanded")==="true";
+  hunterToolsTitle.setAttribute("aria-expanded",String(!isOpen));
+  hunterToolsList.hidden=isOpen;
+  hunterToolsList.style.setProperty("display",isOpen?"none":"grid","important");
+  hunterToolsTitle.classList.toggle("is-open",!isOpen);
+ });
  const hunterActiveCard=()=>toolsSidebar.querySelector('.bhr-tool-card.bhr-expanded');
  const hunterToolNames=[
   ["watchlist","واچ‌لیست هوشمند","پیگیری نمادهای منتخب"],
@@ -7598,6 +7610,27 @@ header .brand .bhr-brand-emblem img{
  #bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron{
   width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;
   flex-basis:34px!important;aspect-ratio:1/1!important;border-radius:50%!important;
+ }
+}
+</style>
+
+
+<style id="bhr-hunter-tools-collapsible">
+/* Make HUNTER TOOLS behave like the right MARKET WATCH collapsible header on desktop. */
+@media(min-width:1051px){
+ #bhr-home-market-workspace .bhr-tools-sidebar .bhr-hunter-tools-toggle{
+  display:block!important;position:relative!important;width:100%!important;
+  cursor:pointer!important;text-align:center!important;font:inherit!important;
+  appearance:none!important;-webkit-appearance:none!important;
+ }
+ #bhr-home-market-workspace .bhr-tools-sidebar .bhr-hunter-tools-toggle:focus-visible{
+  outline:2px solid #f4d98b!important;outline-offset:3px!important;
+ }
+ #bhr-home-market-workspace .bhr-tools-sidebar .bhr-tools-list[hidden]{
+  display:none!important;
+ }
+ #bhr-home-market-workspace .bhr-tools-sidebar .bhr-tools-list:not([hidden]){
+  display:grid!important;animation:bhrMarketWatchReveal .2s ease-out both;
  }
 }
 </style>
