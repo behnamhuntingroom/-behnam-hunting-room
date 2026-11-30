@@ -6249,6 +6249,29 @@ header .bhr-main-nav>a.bhr-fed-nav-link{border-color:rgba(89,190,255,.55)!import
 }
 </style>
 
+
+<script id="bhr-market-finder-desktop-disable">
+/* Disable Market Finder on desktop only; keep the original mobile control intact. */
+(function(){
+  function syncMarketFinderVisibility(){
+    var finder=document.querySelector('.market-workspace .market-main .market-search');
+    if(!finder) return;
+    if(window.matchMedia('(min-width:601px)').matches){
+      finder.style.setProperty('display','none','important');
+      finder.setAttribute('aria-hidden','true');
+    }else{
+      finder.style.removeProperty('display');
+      finder.removeAttribute('aria-hidden');
+    }
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',syncMarketFinderVisibility,{once:true});
+  }else{
+    syncMarketFinderVisibility();
+  }
+  window.addEventListener('resize',syncMarketFinderVisibility,{passive:true});
+})();
+</script>
 </body>
 
 <style id="bhr-file-attachment-visibility-fix">
@@ -7833,16 +7856,4 @@ header .brand .bhr-brand-emblem img{
 }
 </style>
 
-<style id="bhr-temporary-hide-market-finder">
-/* Hide Market Finder on desktop/tablet-sized viewports; preserve phone layout. */
-@media screen and (min-width:601px){
-  .market-workspace .market-main .market-search{
-    display:none !important;
-    visibility:hidden !important;
-    max-height:0 !important;
-    margin:0 !important;
-    padding:0 !important;
-    overflow:hidden !important;
-  }
-}
-</style>
+
