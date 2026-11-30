@@ -6251,25 +6251,32 @@ header .bhr-main-nav>a.bhr-fed-nav-link{border-color:rgba(89,190,255,.55)!import
 
 
 <script id="bhr-market-finder-desktop-disable">
-/* Disable Market Finder on desktop only; keep the original mobile control intact. */
+/* Enforce desktop-only hiding using the actual search input as the stable anchor. */
 (function(){
   function syncMarketFinderVisibility(){
-    var finder=document.querySelector('.market-workspace .market-main .market-search');
+    var input=document.getElementById('marketSearch');
+    var finder=input && input.closest('.market-search');
     if(!finder) return;
     if(window.matchMedia('(min-width:601px)').matches){
       finder.style.setProperty('display','none','important');
+      finder.style.setProperty('visibility','hidden','important');
       finder.setAttribute('aria-hidden','true');
     }else{
       finder.style.removeProperty('display');
+      finder.style.removeProperty('visibility');
       finder.removeAttribute('aria-hidden');
     }
   }
-  if(document.readyState==='loading'){
-    document.addEventListener('DOMContentLoaded',syncMarketFinderVisibility,{once:true});
-  }else{
+  function start(){
     syncMarketFinderVisibility();
+    window.addEventListener('resize',syncMarketFinderVisibility,{passive:true});
+    new MutationObserver(syncMarketFinderVisibility).observe(document.documentElement,{childList:true,subtree:true});
   }
-  window.addEventListener('resize',syncMarketFinderVisibility,{passive:true});
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',start,{once:true});
+  }else{
+    start();
+  }
 })();
 </script>
 </body>
