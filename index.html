@@ -3460,7 +3460,7 @@ if(workspace&&marketSidebar){
   '<div class="bhr-tool-card"><span>🎯</span><strong>چک‌لیست شکار P1/P2/P3</strong><small>بررسی تأیید ساختار قبل از ورود</small></div>'+
   '</div>';
 
- workspace.append(toolsSidebar);
+ marketSidebar.insertBefore(toolsSidebar,marketSidebar.firstChild);
  const hunterToolsTitle=toolsSidebar.querySelector(".bhr-hunter-tools-toggle");
  const hunterToolsList=toolsSidebar.querySelector(".bhr-tools-list");
  hunterToolsList.id="bhr-hunter-tools-items";
@@ -5724,7 +5724,7 @@ header nav .nav-icon,header nav svg{width:13px!important;height:13px!important;f
 @media(min-width:1051px){
  #bhr-home-market-workspace{
   display:grid!important;
-  grid-template-columns:minmax(230px,270px) minmax(0,1fr) minmax(230px,270px)!important;
+  grid-template-columns:minmax(230px,270px) minmax(0,1fr)!important;
   gap:16px!important;
   align-items:start!important;
  }
@@ -5732,11 +5732,10 @@ header nav .nav-icon,header nav svg{width:13px!important;height:13px!important;f
   grid-column:2!important;grid-row:1!important;min-width:0;width:100%!important;
  }
  #bhr-home-market-workspace .market-sidebar.bhr-home-shortcuts-sidebar{
-  grid-column:3!important;grid-row:1!important;
+  grid-column:1!important;grid-row:1!important;
   width:100%!important;max-width:270px!important;margin:0!important;
  }
  #bhr-home-market-workspace .bhr-tools-sidebar{
-  grid-column:1!important;grid-row:1!important;
   min-width:0;width:100%;max-width:270px;padding:0;margin:0;
  }
  #bhr-home-market-workspace .bhr-tools-sidebar-title{
