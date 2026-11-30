@@ -6279,6 +6279,30 @@ header .bhr-main-nav>a.bhr-fed-nav-link{border-color:rgba(89,190,255,.55)!import
   }
 })();
 </script>
+
+<style id="bhr-tradingview-toolbar-click-fix">
+/* Keep the TradingView chart and its own toolbar above decorative/layout layers.
+   Desktop only: do not alter the mobile chart layout. */
+@media (min-width: 761px){
+  #bhr-home-market-workspace .market-main .bhr-chart-panel{
+    position:relative!important;
+    z-index:100!important;
+    isolation:isolate!important;
+  }
+  #bhr-home-market-workspace #bhrTradingViewChart{
+    position:relative!important;
+    z-index:101!important;
+    pointer-events:auto!important;
+  }
+  #bhr-home-market-workspace #bhrTradingViewChart iframe,
+  #bhr-home-market-workspace #bhrTradingViewChart .tradingview-widget-container{
+    position:relative!important;
+    z-index:102!important;
+    pointer-events:auto!important;
+  }
+}
+</style>
+
 </body>
 
 <style id="bhr-file-attachment-visibility-fix">
