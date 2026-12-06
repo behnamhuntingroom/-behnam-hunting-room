@@ -1476,7 +1476,7 @@ style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 
   function resize() {
     const small = matchMedia('(max-width: 760px)').matches;
-    const dpr = Math.min(devicePixelRatio || 1, small ? 1 : 1.25);
+    const dpr = Math.min(devicePixelRatio || 1, small ? 1 : 1.15);
     w = innerWidth;
     h = innerHeight;
     canvas.width = Math.round(w * dpr);
@@ -1489,44 +1489,22 @@ style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
     if (!staticFrame) frame += 1;
     ctx.clearRect(0, 0, w, h);
 
-    // Deep, restrained gold ambience: broad light, no particles or cursor response.
-    const t = reducedMotion ? 0 : frame * 0.0022;
+    // Seamless, low-contrast gold ambience: broad radial light only.
+    const t = reducedMotion ? 0 : frame * 0.0011;
+    const pulse = 0.5 + Math.sin(t) * 0.08;
     const glow = (x, y, radius, alpha) => {
       const g = ctx.createRadialGradient(x, y, 0, x, y, radius);
-      g.addColorStop(0, `rgba(196,151,66,${alpha})`);
-      g.addColorStop(0.48, `rgba(145,105,39,${alpha * 0.32})`);
+      g.addColorStop(0, `rgba(190,148,65,${alpha})`);
+      g.addColorStop(0.42, `rgba(142,105,43,${alpha * 0.34})`);
       g.addColorStop(1, 'rgba(90,62,22,0)');
       ctx.fillStyle = g;
       ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
     };
 
-    glow(w * (0.5 + Math.sin(t * 0.7) * 0.035), h * 0.12, Math.max(w, h) * 0.72, 0.065);
-    glow(w * (0.18 + Math.sin(t * 0.42) * 0.018), h * 0.82, Math.max(w, h) * 0.52, 0.038);
-    glow(w * 0.86, h * 0.58, Math.max(w, h) * 0.46, 0.025);
-
-    // Very soft metallic reflections drifting slowly across the dark background.
-    ctx.save();
-    ctx.globalCompositeOperation = 'screen';
-    ctx.lineCap = 'round';
-    const drawWave = (base, amplitude, phase, width, alpha) => {
-      ctx.beginPath();
-      for (let x = -40; x <= w + 40; x += 12) {
-        const y = base
-          + Math.sin((x / Math.max(w, 1)) * Math.PI * 2.1 + phase) * amplitude
-          + Math.sin((x / Math.max(w, 1)) * Math.PI * 4.2 - phase * 0.55) * amplitude * 0.22;
-        if (x === -40) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = `rgba(224,184,105,${alpha})`;
-      ctx.lineWidth = width;
-      ctx.shadowColor = 'rgba(199,151,67,0.22)';
-      ctx.shadowBlur = width * 3.5;
-      ctx.stroke();
-    };
-
-    drawWave(h * 0.28, h * 0.035, t, Math.max(24, h * 0.055), 0.018);
-    drawWave(h * 0.76, h * 0.025, -t * 0.72, Math.max(18, h * 0.038), 0.014);
-    ctx.restore();
+    const radius = Math.max(w, h) * 0.9;
+    glow(w * 0.5, h * 0.18, radius, 0.032 * pulse);
+    glow(w * 0.12, h * 0.78, radius * 0.72, 0.018 * pulse);
+    glow(w * 0.9, h * 0.62, radius * 0.66, 0.014 * pulse);
 
     if (!reducedMotion && !staticFrame) requestAnimationFrame(() => draw());
   }
