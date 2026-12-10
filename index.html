@@ -3334,6 +3334,22 @@ if(workspace&&marketSidebar){
   hunterToolsList.style.setProperty("display",isOpen?"none":"grid","important");
   hunterToolsTitle.classList.toggle("is-open",!isOpen);
  });
+ const closeSidebarPanel=(title,panel)=>{
+  title.setAttribute("aria-expanded","false");
+  panel.hidden=true;
+  panel.style.setProperty("display","none","important");
+  title.classList.remove("is-open");
+ };
+ document.addEventListener("click",event=>{
+  if(!window.matchMedia("(min-width:761px)").matches)return;
+  const target=event.target;
+  if(shortcutsTitle.getAttribute("aria-expanded")==="true"&&!shortcutsTitle.contains(target)&&!shortcuts.contains(target)){
+   closeSidebarPanel(shortcutsTitle,shortcuts);
+  }
+  if(hunterToolsTitle.getAttribute("aria-expanded")==="true"&&!toolsSidebar.contains(target)){
+   closeSidebarPanel(hunterToolsTitle,hunterToolsList);
+  }
+ });
  const hunterActiveCard=()=>toolsSidebar.querySelector('.bhr-tool-card.bhr-expanded');
  const hunterToolNames=[
   ["watchlist","واچ‌لیست هوشمند","پیگیری نمادهای منتخب"],
