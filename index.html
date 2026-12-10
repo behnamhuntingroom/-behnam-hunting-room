@@ -3321,7 +3321,29 @@ if(workspace&&marketSidebar){
   '<div class="bhr-tool-card"><span>🎯</span><strong>چک‌لیست شکار P1/P2/P3</strong><small>بررسی تأیید ساختار قبل از ورود</small></div>'+
   '</div>';
 
- marketSidebar.insertBefore(toolsSidebar,marketSidebar.firstChild);
+ // Keep the two side panels as independent siblings on desktop.
+ const placeToolsColumn=()=>{
+  if(window.matchMedia("(min-width:1051px)").matches){
+   if(toolsSidebar.parentElement!==workspace) workspace.insertBefore(toolsSidebar,marketSidebar);
+  }else if(toolsSidebar.parentElement!==marketSidebar){
+   marketSidebar.insertBefore(toolsSidebar,marketSidebar.firstChild);
+  }
+ };
+ placeToolsColumn();
+ if(!window.__bhrSidebarColumnResizeBound){
+  window.__bhrSidebarColumnResizeBound=true;
+  window.addEventListener("resize",()=>{
+   const tools=document.querySelector("#bhr-home-market-workspace .bhr-tools-sidebar");
+   const right=document.querySelector("#bhr-home-market-workspace .market-sidebar");
+   const area=document.querySelector("#bhr-home-market-workspace");
+   if(!tools||!right||!area)return;
+   if(window.matchMedia("(min-width:1051px)").matches){
+    if(tools.parentElement!==area) area.insertBefore(tools,right);
+   }else if(tools.parentElement!==right){
+    right.insertBefore(tools,right.firstChild);
+   }
+  },{passive:true});
+ }
  const hunterToolsTitle=toolsSidebar.querySelector(".bhr-hunter-tools-toggle");
  const hunterToolsList=toolsSidebar.querySelector(".bhr-tools-list");
  hunterToolsList.id="bhr-hunter-tools-items";
@@ -7620,3 +7642,44 @@ body:before{
 }
 </style>
 
+
+
+<style id="bhr-independent-side-columns-20261210">
+/* Desktop: side panels are separate grid columns; expanding either one must not move the center column. */
+@media (min-width:1051px){
+ #bhr-home-market-workspace{
+  display:grid!important;
+  grid-template-columns:minmax(230px,270px) minmax(0,1fr) minmax(230px,270px)!important;
+  grid-auto-flow:row!important;
+  column-gap:16px!important;
+  row-gap:0!important;
+  align-items:start!important;
+  justify-items:stretch!important;
+ }
+ #bhr-home-market-workspace > .market-sidebar.bhr-home-shortcuts-sidebar{
+  grid-column:1!important;grid-row:1!important;
+  align-self:start!important;justify-self:stretch!important;
+  width:100%!important;max-width:270px!important;
+  height:max-content!important;min-height:0!important;max-height:none!important;
+  margin:0!important;overflow:visible!important;
+ }
+ #bhr-home-market-workspace > .market-main{
+  grid-column:2!important;grid-row:1!important;
+  align-self:start!important;justify-self:stretch!important;
+  width:100%!important;min-width:0!important;
+  height:max-content!important;min-height:0!important;
+  margin-block-start:0!important;transform:none!important;
+ }
+ #bhr-home-market-workspace > .bhr-tools-sidebar{
+  grid-column:3!important;grid-row:1!important;
+  align-self:start!important;justify-self:stretch!important;
+  width:100%!important;max-width:270px!important;min-width:0!important;
+  height:max-content!important;min-height:0!important;max-height:none!important;
+  margin:0!important;overflow:visible!important;
+ }
+ #bhr-home-market-workspace > .bhr-tools-sidebar .bhr-tools-list,
+ #bhr-home-market-workspace > .market-sidebar .bhr-home-shortcuts{
+  height:auto!important;max-height:none!important;overflow:visible!important;
+ }
+}
+</style>
