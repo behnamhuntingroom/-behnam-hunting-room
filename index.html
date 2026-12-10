@@ -7620,3 +7620,47 @@ body:before{
 }
 </style>
 
+<style id="bhr-sidebar-grid-layout-fix-20261210">
+/* Desktop: keep the market chart and sidebar in independent grid columns.
+   Expanding either sidebar can increase its own height without pushing
+   the market-main content up/down or changing the chart column size. */
+@media (min-width: 1051px) {
+  #bhr-home-market-workspace {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 340px) !important;
+    grid-auto-rows: min-content !important;
+    align-items: start !important;
+    column-gap: 22px !important;
+    row-gap: 0 !important;
+  }
+  #bhr-home-market-workspace > .market-main {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    align-self: start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin-top: 0 !important;
+  }
+  #bhr-home-market-workspace > .market-sidebar.bhr-home-shortcuts-sidebar {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-self: start !important;
+    width: 100% !important;
+    max-width: 340px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+    scrollbar-gutter: auto !important;
+  }
+  #bhr-home-market-workspace > .market-sidebar.bhr-home-shortcuts-sidebar > .bhr-tools-sidebar,
+  #bhr-home-market-workspace > .market-sidebar.bhr-home-shortcuts-sidebar > .bhr-home-shortcuts {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+</style>
