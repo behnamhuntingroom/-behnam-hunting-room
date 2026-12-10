@@ -3340,16 +3340,19 @@ if(workspace&&marketSidebar){
   panel.style.setProperty("display","none","important");
   title.classList.remove("is-open");
  };
- document.addEventListener("click",event=>{
+ const closeDesktopSidebarPanelsOutside=event=>{
   if(!window.matchMedia("(min-width:761px)").matches)return;
-  const target=event.target;
-  if(shortcutsTitle.getAttribute("aria-expanded")==="true"&&!shortcutsTitle.contains(target)&&!shortcuts.contains(target)){
+  const path=typeof event.composedPath==="function"?event.composedPath():[];
+  const contains=node=>node.contains(event.target)||path.includes(node);
+  if(shortcutsTitle.getAttribute("aria-expanded")==="true"&&!contains(shortcutsTitle)&&!contains(shortcuts)){
    closeSidebarPanel(shortcutsTitle,shortcuts);
   }
-  if(hunterToolsTitle.getAttribute("aria-expanded")==="true"&&!toolsSidebar.contains(target)){
+  if(hunterToolsTitle.getAttribute("aria-expanded")==="true"&&!contains(toolsSidebar)){
    closeSidebarPanel(hunterToolsTitle,hunterToolsList);
   }
- });
+ };
+ window.addEventListener("pointerdown",closeDesktopSidebarPanelsOutside,true);
+ window.addEventListener("click",closeDesktopSidebarPanelsOutside,true);
  const hunterActiveCard=()=>toolsSidebar.querySelector('.bhr-tool-card.bhr-expanded');
  const hunterToolNames=[
   ["watchlist","واچ‌لیست هوشمند","پیگیری نمادهای منتخب"],
