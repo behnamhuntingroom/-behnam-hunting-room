@@ -7625,12 +7625,15 @@ body:before{
 
 
 <style id="bhr-independent-side-columns-20261210">
-/* Keep the two side panels together on the LEFT; reserve a matching empty track on the right
-   so the market-main stays centered and opening either panel cannot move it. */
+/* Desktop: both collapsible panels share ONE fixed left rail.
+   The equal empty right rail keeps the chart centered; opening a panel
+   scrolls inside the rail instead of resizing or shifting the workspace. */
 @media (min-width:1051px){
  #bhr-home-market-workspace{
   display:grid!important;
+  direction:ltr!important;
   grid-template-columns:minmax(230px,270px) minmax(0,1fr) minmax(230px,270px)!important;
+  grid-template-rows:minmax(0,1fr)!important;
   grid-auto-flow:row!important;
   column-gap:16px!important;
   row-gap:0!important;
@@ -7638,25 +7641,30 @@ body:before{
   justify-items:stretch!important;
  }
  #bhr-home-market-workspace > .market-sidebar.bhr-home-shortcuts-sidebar{
-  grid-column:3!important;grid-row:1!important;
+  grid-column:1!important;grid-row:1!important;
+  direction:rtl!important;
   display:flex!important;flex-direction:column!important;gap:12px!important;
   align-self:start!important;justify-self:stretch!important;
   width:100%!important;max-width:270px!important;min-width:0!important;
-  height:max-content!important;min-height:0!important;max-height:none!important;
-  margin:0!important;overflow:visible!important;
+  height:min(70vh,640px)!important;
+  min-height:0!important;max-height:calc(100vh - 100px)!important;
+  box-sizing:border-box!important;
+  margin:0!important;overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior:contain!important;scrollbar-gutter:stable!important;
  }
  #bhr-home-market-workspace > .market-main{
   grid-column:2!important;grid-row:1!important;
+  direction:rtl!important;
   align-self:start!important;justify-self:stretch!important;
   width:100%!important;min-width:0!important;
-  height:max-content!important;min-height:0!important;
-  margin-block-start:0!important;transform:none!important;
+  height:auto!important;min-height:0!important;
+  margin:0!important;transform:none!important;
  }
  #bhr-home-market-workspace .market-sidebar.bhr-home-shortcuts-sidebar > .bhr-tools-sidebar{
   position:relative!important;inset:auto!important;
   display:block!important;flex:0 0 auto!important;
   width:100%!important;max-width:100%!important;min-width:0!important;
-  height:max-content!important;min-height:0!important;max-height:none!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
   margin:0!important;overflow:visible!important;
  }
  #bhr-home-market-workspace .bhr-tools-sidebar .bhr-tools-list,
