@@ -7665,32 +7665,3 @@ body:before{
  }
 }
 </style>
-
-<style id="bhr-sidebar-height-isolation-20261210">
-/* Desktop only: sidebar expansion must stay inside its own scroll area.
-   The center column keeps its natural content height and never stretches
-   when either collapsible list in the sidebar is opened. */
-@media (min-width: 1051px) {
-  #bhr-home-market-workspace {
-    align-items: start !important;
-    grid-auto-rows: max-content !important;
-  }
-  #bhr-home-market-workspace > .market-sidebar.bhr-home-shortcuts-sidebar {
-    height: min(70vh, 640px) !important;
-    min-height: min(420px, calc(100vh - 140px)) !important;
-    max-height: calc(100vh - 140px) !important;
-    box-sizing: border-box !important;
-    align-self: start !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    overscroll-behavior: contain !important;
-    scrollbar-gutter: stable !important;
-    contain: size layout !important;
-  }
-  #bhr-home-market-workspace > .market-main {
-    align-self: start !important;
-    height: auto !important;
-    min-height: 0 !important;
-  }
-}
-</style>
