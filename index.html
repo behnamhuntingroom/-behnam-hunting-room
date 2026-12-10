@@ -3321,29 +3321,9 @@ if(workspace&&marketSidebar){
   '<div class="bhr-tool-card"><span>🎯</span><strong>چک‌لیست شکار P1/P2/P3</strong><small>بررسی تأیید ساختار قبل از ورود</small></div>'+
   '</div>';
 
- // Keep the two side panels as independent siblings on desktop.
- const placeToolsColumn=()=>{
-  if(window.matchMedia("(min-width:1051px)").matches){
-   if(toolsSidebar.parentElement!==workspace) workspace.insertBefore(toolsSidebar,marketSidebar);
-  }else if(toolsSidebar.parentElement!==marketSidebar){
-   marketSidebar.insertBefore(toolsSidebar,marketSidebar.firstChild);
-  }
- };
- placeToolsColumn();
- if(!window.__bhrSidebarColumnResizeBound){
-  window.__bhrSidebarColumnResizeBound=true;
-  window.addEventListener("resize",()=>{
-   const tools=document.querySelector("#bhr-home-market-workspace .bhr-tools-sidebar");
-   const right=document.querySelector("#bhr-home-market-workspace .market-sidebar");
-   const area=document.querySelector("#bhr-home-market-workspace");
-   if(!tools||!right||!area)return;
-   if(window.matchMedia("(min-width:1051px)").matches){
-    if(tools.parentElement!==area) area.insertBefore(tools,right);
-   }else if(tools.parentElement!==right){
-    right.insertBefore(tools,right.firstChild);
-   }
-  },{passive:true});
- }
+ // Keep MARKET WATCH and HUNTER TOOLS together in the left sidebar at every width.
+ // Both panels share one column; the center content remains in the middle grid track.
+ marketSidebar.insertBefore(toolsSidebar,marketSidebar.firstChild);
  const hunterToolsTitle=toolsSidebar.querySelector(".bhr-hunter-tools-toggle");
  const hunterToolsList=toolsSidebar.querySelector(".bhr-tools-list");
  hunterToolsList.id="bhr-hunter-tools-items";
@@ -7645,7 +7625,8 @@ body:before{
 
 
 <style id="bhr-independent-side-columns-20261210">
-/* Desktop: side panels are separate grid columns; expanding either one must not move the center column. */
+/* Keep the two side panels together on the LEFT; reserve a matching empty track on the right
+   so the market-main stays centered and opening either panel cannot move it. */
 @media (min-width:1051px){
  #bhr-home-market-workspace{
   display:grid!important;
@@ -7657,9 +7638,10 @@ body:before{
   justify-items:stretch!important;
  }
  #bhr-home-market-workspace > .market-sidebar.bhr-home-shortcuts-sidebar{
-  grid-column:1!important;grid-row:1!important;
+  grid-column:3!important;grid-row:1!important;
+  display:flex!important;flex-direction:column!important;gap:12px!important;
   align-self:start!important;justify-self:stretch!important;
-  width:100%!important;max-width:270px!important;
+  width:100%!important;max-width:270px!important;min-width:0!important;
   height:max-content!important;min-height:0!important;max-height:none!important;
   margin:0!important;overflow:visible!important;
  }
@@ -7670,15 +7652,15 @@ body:before{
   height:max-content!important;min-height:0!important;
   margin-block-start:0!important;transform:none!important;
  }
- #bhr-home-market-workspace > .bhr-tools-sidebar{
-  grid-column:3!important;grid-row:1!important;
-  align-self:start!important;justify-self:stretch!important;
-  width:100%!important;max-width:270px!important;min-width:0!important;
+ #bhr-home-market-workspace .market-sidebar.bhr-home-shortcuts-sidebar > .bhr-tools-sidebar{
+  position:relative!important;inset:auto!important;
+  display:block!important;flex:0 0 auto!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
   height:max-content!important;min-height:0!important;max-height:none!important;
   margin:0!important;overflow:visible!important;
  }
- #bhr-home-market-workspace > .bhr-tools-sidebar .bhr-tools-list,
- #bhr-home-market-workspace > .market-sidebar .bhr-home-shortcuts{
+ #bhr-home-market-workspace .bhr-tools-sidebar .bhr-tools-list,
+ #bhr-home-market-workspace .market-sidebar .bhr-home-shortcuts{
   height:auto!important;max-height:none!important;overflow:visible!important;
  }
 }
