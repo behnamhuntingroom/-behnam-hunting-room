@@ -3321,8 +3321,6 @@ if(workspace&&marketSidebar){
   '<div class="bhr-tool-card"><span>🎯</span><strong>چک‌لیست شکار P1/P2/P3</strong><small>بررسی تأیید ساختار قبل از ورود</small></div>'+
   '</div>';
 
- // Keep MARKET WATCH and HUNTER TOOLS together in the left sidebar at every width.
- // Both panels share one column; the center content remains in the middle grid track.
  marketSidebar.insertBefore(toolsSidebar,marketSidebar.firstChild);
  const hunterToolsTitle=toolsSidebar.querySelector(".bhr-hunter-tools-toggle");
  const hunterToolsList=toolsSidebar.querySelector(".bhr-tools-list");
@@ -3675,7 +3673,7 @@ if(searchToggle&&!$("bhrSiteSearchPanel")){
 /* Pull the home hero closer to its page heading without overlapping the tagline */
 #bhr-page-home > .hero{
   padding-top:0!important;
-  margin-top:-100px!important;
+  margin-top:-600px!important;
 }
 /* Keep the home logo image below its heading on mobile; desktop positioning stays intact */
 @media(max-width:600px){
@@ -5852,41 +5850,6 @@ header .bhr-main-nav>a.bhr-fed-nav-link{border-color:rgba(89,190,255,.55)!import
 }
 </style>
 
-
-<style id="bhr-sidebar-natural-height-v1">
-/* Let the left sidebar grow to its full content height.
-   Keep the center market panel anchored at the same top position and width. */
-@media (min-width: 1051px) {
-  #bhr-home-market-workspace {
-    align-items: start !important;
-    grid-auto-rows: min-content !important;
-  }
-  #bhr-home-market-workspace > .market-sidebar.bhr-home-shortcuts-sidebar {
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    overflow: visible !important;
-    overflow-x: visible !important;
-    overflow-y: visible !important;
-    scrollbar-gutter: auto !important;
-    align-self: start !important;
-  }
-  #bhr-home-market-workspace > .market-sidebar.bhr-home-shortcuts-sidebar > .bhr-tools-sidebar {
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    overflow: visible !important;
-    overflow-x: visible !important;
-    overflow-y: visible !important;
-  }
-  #bhr-home-market-workspace > .market-main {
-    align-self: start !important;
-    justify-self: stretch !important;
-    min-width: 0 !important;
-  }
-}
-</style>
-
 </body>
 
 <style id="bhr-file-attachment-visibility-fix">
@@ -7586,82 +7549,5 @@ body:before{
   color:#e8f4ff!important;
   border-color:#5c9ed3!important;
   background:linear-gradient(135deg,#245b87,#17436a 55%,#12334f)!important;
-}
-</style>
-
-
-<style id="bhr-sidebar-natural-height-v2">
-/* Final desktop override: cancel the earlier fixed-height scroll containers. */
-@media (min-width: 1051px) {
-  #bhr-home-market-workspace {
-    align-items: start !important;
-    grid-auto-rows: min-content !important;
-  }
-  #bhr-home-market-workspace > .market-sidebar.bhr-home-shortcuts-sidebar {
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    overflow: visible !important;
-    overflow-x: visible !important;
-    overflow-y: visible !important;
-    scrollbar-gutter: auto !important;
-    align-self: start !important;
-  }
-  #bhr-home-market-workspace > .market-sidebar.bhr-home-shortcuts-sidebar > .bhr-tools-sidebar {
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    overflow: visible !important;
-    overflow-x: visible !important;
-    overflow-y: visible !important;
-  }
-  #bhr-home-market-workspace > .market-main {
-    align-self: start !important;
-    min-width: 0 !important;
-  }
-}
-</style>
-
-
-
-<style id="bhr-independent-side-columns-20261210">
-/* Keep the two side panels together on the LEFT; reserve a matching empty track on the right
-   so the market-main stays centered and opening either panel cannot move it. */
-@media (min-width:1051px){
- #bhr-home-market-workspace{
-  display:grid!important;
-  grid-template-columns:minmax(230px,270px) minmax(0,1fr) minmax(230px,270px)!important;
-  grid-auto-flow:row!important;
-  column-gap:16px!important;
-  row-gap:0!important;
-  align-items:start!important;
-  justify-items:stretch!important;
- }
- #bhr-home-market-workspace > .market-sidebar.bhr-home-shortcuts-sidebar{
-  grid-column:3!important;grid-row:1!important;
-  display:flex!important;flex-direction:column!important;gap:12px!important;
-  align-self:start!important;justify-self:stretch!important;
-  width:100%!important;max-width:270px!important;min-width:0!important;
-  height:max-content!important;min-height:0!important;max-height:none!important;
-  margin:0!important;overflow:visible!important;
- }
- #bhr-home-market-workspace > .market-main{
-  grid-column:2!important;grid-row:1!important;
-  align-self:start!important;justify-self:stretch!important;
-  width:100%!important;min-width:0!important;
-  height:max-content!important;min-height:0!important;
-  margin-block-start:0!important;transform:none!important;
- }
- #bhr-home-market-workspace .market-sidebar.bhr-home-shortcuts-sidebar > .bhr-tools-sidebar{
-  position:relative!important;inset:auto!important;
-  display:block!important;flex:0 0 auto!important;
-  width:100%!important;max-width:100%!important;min-width:0!important;
-  height:max-content!important;min-height:0!important;max-height:none!important;
-  margin:0!important;overflow:visible!important;
- }
- #bhr-home-market-workspace .bhr-tools-sidebar .bhr-tools-list,
- #bhr-home-market-workspace .market-sidebar .bhr-home-shortcuts{
-  height:auto!important;max-height:none!important;overflow:visible!important;
- }
 }
 </style>
