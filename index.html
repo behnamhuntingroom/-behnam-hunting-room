@@ -3476,40 +3476,6 @@ if(workspace&&marketSidebar){
 
 /* Subtle hover sound for the home-page shortcut cards */
 const marketMain=workspace&&workspace.querySelector(".market-main");
-/* BHR central live TradingView chart: attach to the actual workspace (current markup has no .market-main). */
-if(workspace&&!workspace.querySelector("#bhr-live-chart-panel")){
- const chartPanel=document.createElement("section");
- chartPanel.id="bhr-live-chart-panel";
- chartPanel.className="bhr-chart-panel";
- chartPanel.style.cssText="display:block!important;grid-column:2;grid-row:1;align-self:stretch;width:100%;min-width:0;margin:0;padding:14px;border:1px solid rgba(42,151,255,.58);border-radius:16px;background:linear-gradient(145deg,rgba(7,24,44,.96),rgba(3,12,25,.96));box-shadow:0 12px 34px rgba(0,0,0,.38),0 0 22px rgba(0,126,255,.16);";
- const chartHeading=document.createElement("div");
- chartHeading.className="bhr-chart-title";
- chartHeading.textContent="LIVE TRADINGVIEW CHART · نمودار زنده بازار";
- chartHeading.style.cssText="margin:0 0 10px;color:#8fcaff;font-weight:900;letter-spacing:.3px";
- const chartHost=document.createElement("div");
- chartHost.id="bhr-live-advanced-chart";
- chartHost.style.cssText="width:100%;height:560px;min-height:420px;overflow:hidden;border-radius:10px";
- const tvContainer=document.createElement("div");
- tvContainer.className="tradingview-widget-container";
- tvContainer.style.cssText="width:100%;height:100%";
- const tvWidget=document.createElement("div");
- tvWidget.className="tradingview-widget-container__widget";
- tvWidget.style.cssText="width:100%;height:100%";
- const tvScript=document.createElement("script");
- tvScript.type="text/javascript";
- tvScript.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
- tvScript.async=true;
- tvScript.text=JSON.stringify({
-  autosize:true,symbol:"OANDA:XAUUSD",interval:"60",timezone:"Asia/Tehran",
-  theme:"dark",style:"1",locale:"en",allow_symbol_change:true,calendar:false,
-  hide_side_toolbar:false,details:false,hotlist:false,save_image:false,
-  support_host:"https://www.tradingview.com"
- });
- tvContainer.append(tvWidget,tvScript);
- chartHost.append(tvContainer);
- chartPanel.append(chartHeading,chartHost);
- workspace.append(chartPanel);
-}
 if(marketMain)home.insertBefore(marketMain,methodIntro);
 const newsGrid=document.createElement("div");
 newsGrid.className="bhr-up-grid bhr-news-page-grid";
@@ -5903,53 +5869,6 @@ header .bhr-main-nav>a.bhr-fed-nav-link{border-color:rgba(89,190,255,.55)!import
 }
 </style>
 
-
-<!-- BHR PREMIUM NAVY VISUAL BACKGROUND -->
-
-<style id="bhr-premium-navy-visual-background">
-/* BHR visual refresh: layered navy atmosphere; layout and mobile geometry remain untouched. */
-html{background:#061326!important}
-body{
-  background:
-    radial-gradient(ellipse at 8% 8%,rgba(0,145,255,.17) 0,transparent 32%),
-    radial-gradient(ellipse at 92% 18%,rgba(0,92,190,.19) 0,transparent 34%),
-    radial-gradient(ellipse at 52% 72%,rgba(0,67,135,.16) 0,transparent 42%),
-    linear-gradient(138deg,#020916 0%,#071a32 38%,#09264a 70%,#041226 100%)!important;
-  background-attachment:fixed!important;
-}
-body:before{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-  opacity:.20;
-  background-image:
-    linear-gradient(rgba(65,157,232,.12) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(65,157,232,.12) 1px,transparent 1px),
-    radial-gradient(circle at 50% 50%,transparent 0 34%,rgba(40,145,220,.14) 34.2%,transparent 34.6%),
-    radial-gradient(circle at 50% 50%,transparent 0 48%,rgba(40,145,220,.10) 48.2%,transparent 48.5%);
-  background-size:48px 48px,48px 48px,100% 100%,100% 100%;
-  background-position:center center;
-}
-body:after{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
-  opacity:.28;
-  background:
-    radial-gradient(ellipse at 0% 50%,rgba(0,154,255,.18),transparent 42%),
-    radial-gradient(ellipse at 100% 65%,rgba(0,104,210,.17),transparent 40%);
-}
-</style>
-
-
-<!-- BHR TRADINGVIEW RESPONSIVE CHART HEIGHT -->
-<style id="bhr-live-chart-responsive">
-@media(max-width:760px){#bhr-live-chart-panel #bhr-live-advanced-chart{height:390px!important;min-height:340px!important}}
-</style>
 </body>
 
 <style id="bhr-file-attachment-visibility-fix">
@@ -7671,33 +7590,4 @@ body:before{
     repeating-linear-gradient(35deg,transparent 0 118px,rgba(153,203,240,.018) 119px 120px,transparent 121px 238px)!important;
 }
 
-</style>
-
-\n<!-- BHR PREMIUM VISUAL LAYER FIX -->
-<style id="bhr-premium-visual-layer-fix">
-html,body{min-height:100%;background-color:#041326!important}
-body{
- background-image:
-  radial-gradient(ellipse at 8% 8%,rgba(0,145,255,.24) 0,transparent 34%),
-  radial-gradient(ellipse at 92% 18%,rgba(0,92,190,.25) 0,transparent 36%),
-  radial-gradient(ellipse at 52% 76%,rgba(0,67,135,.22) 0,transparent 44%),
-  linear-gradient(138deg,#020916 0%,#071a32 38%,#09264a 70%,#041226 100%)!important;
- background-attachment:fixed!important;
-}
-main,#bhrPageViews,.bhr-page-view,#bhr-page-home{background:transparent!important}
-#bhr-home-market-workspace{
- display:grid!important;
- grid-template-columns:minmax(220px,270px) minmax(0,1fr)!important;
- gap:14px!important;
- align-items:stretch!important;
-}
-#bhr-home-market-workspace>.market-sidebar{grid-column:1!important;grid-row:1!important;min-width:0!important;width:100%!important}
-#bhr-home-market-workspace>#bhr-live-chart-panel{grid-column:2!important;grid-row:1!important;min-width:0!important;display:block!important}
-#bhr-live-chart-panel #bhr-live-advanced-chart{height:560px;min-height:420px}
-@media(max-width:1050px){
- #bhr-home-market-workspace{display:flex!important;flex-direction:column!important;gap:14px!important}
- #bhr-home-market-workspace>.market-sidebar,#bhr-home-market-workspace>#bhr-live-chart-panel{width:100%!important;max-width:none!important}
- #bhr-home-market-workspace>#bhr-live-chart-panel{order:2!important}
- #bhr-live-chart-panel #bhr-live-advanced-chart{height:430px!important;min-height:360px!important}
-}
 </style>
