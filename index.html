@@ -7569,4 +7569,24 @@ body:before{
   border-color:#5c9ed3!important;
   background:linear-gradient(135deg,#245b87,#17436a 55%,#12334f)!important;
 }
+
+/* BHR full-site navy gradient + subtle geometric wave texture.
+   Background-only treatment: preserves component layout and mobile rules. */
+:root:not([data-theme="light"]) body{
+  background:
+    radial-gradient(ellipse at 14% 12%,rgba(54,132,202,.22),transparent 34%),
+    radial-gradient(ellipse at 88% 28%,rgba(25,105,160,.17),transparent 36%),
+    radial-gradient(ellipse at 52% 88%,rgba(35,91,145,.20),transparent 42%),
+    repeating-linear-gradient(132deg,transparent 0 86px,rgba(132,190,238,.025) 87px 88px,transparent 89px 172px),
+    linear-gradient(125deg,#050f1e 0%,#091a30 28%,#102b49 58%,#0b2039 78%,#061426 100%)!important;
+  background-attachment:fixed!important;
+  background-size:cover!important;
+}
+:root:not([data-theme="light"]) body:before{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(83,161,226,.10),transparent 52%),
+    radial-gradient(ellipse at 0% 72%,rgba(44,118,177,.07),transparent 34%),
+    radial-gradient(ellipse at 100% 82%,rgba(57,137,190,.06),transparent 32%),
+    repeating-linear-gradient(35deg,transparent 0 118px,rgba(153,203,240,.018) 119px 120px,transparent 121px 238px)!important;
+}
 </style>
