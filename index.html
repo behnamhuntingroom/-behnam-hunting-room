@@ -7590,31 +7590,4 @@ body:before{
     repeating-linear-gradient(35deg,transparent 0 118px,rgba(153,203,240,.018) 119px 120px,transparent 121px 238px)!important;
 }
 
-/* Animated cool-white spark gliding along the geometric background lines. */
-:root:not([data-theme="light"]) body:after{
-  content:"";
-  position:fixed;
-  inset:-35%;
-  z-index:-1;
-  pointer-events:none;
-  opacity:.78;
-  mix-blend-mode:screen;
-  background:
-    radial-gradient(ellipse 3px 3px at 8% 18%,rgba(226,247,255,.98) 0 35%,rgba(93,190,255,.62) 58%,transparent 100%),
-    radial-gradient(ellipse 2px 2px at 38% 62%,rgba(218,244,255,.92) 0 35%,rgba(87,174,255,.5) 60%,transparent 100%),
-    radial-gradient(ellipse 2px 2px at 74% 34%,rgba(226,248,255,.9) 0 35%,rgba(91,184,255,.48) 60%,transparent 100%),
-    linear-gradient(132deg,transparent 0 49.72%,rgba(92,181,255,0) 49.86%,rgba(111,199,255,.16) 49.96%,rgba(223,247,255,.72) 50%,rgba(94,185,255,.2) 50.06%,transparent 50.2% 100%);
-  background-size:100% 100%,100% 100%,100% 100%,260% 260%;
-  background-position:0 0,0 0,0 0,170% 170%;
-  animation:bhr-moving-thread-light 18s linear infinite;
-  will-change:background-position;
-}
-@keyframes bhr-moving-thread-light{
-  0%{background-position:0 0,0 0,0 0,170% 170%;opacity:.48}
-  45%{opacity:.82}
-  100%{background-position:0 0,0 0,0 0,-90% -90%;opacity:.5}
-}
-@media(prefers-reduced-motion:reduce){
-  :root:not([data-theme="light"]) body:after{animation:none!important;opacity:.28}
-}
 </style>
