@@ -3477,9 +3477,9 @@ if(workspace&&marketSidebar){
 /* Subtle hover sound for the home-page shortcut cards */
 const marketMain=workspace&&workspace.querySelector(".market-main");
 /* BHR central live TradingView chart: add only when the market workspace exists. */
-if(marketMain&&!marketMain.querySelector("#bhr-live-advanced-chart")){
+if(marketMain&&!marketMain.querySelector("#bhr-live-chart-panel")){
  const chartPanel=document.createElement("section");
- chartPanel.id="bhr-live-advanced-chart";
+ chartPanel.id="bhr-live-chart-panel";
  chartPanel.className="bhr-chart-panel";
  chartPanel.style.cssText="display:block!important;width:100%;min-width:0;margin:0 0 18px;padding:14px;border:1px solid rgba(42,151,255,.48);border-radius:16px;background:linear-gradient(145deg,rgba(7,24,44,.98),rgba(3,12,25,.98));box-shadow:0 12px 34px rgba(0,0,0,.38),0 0 22px rgba(0,126,255,.12);";
  const chartHeading=document.createElement("div");
