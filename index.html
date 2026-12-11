@@ -5869,6 +5869,48 @@ header .bhr-main-nav>a.bhr-fed-nav-link{border-color:rgba(89,190,255,.55)!import
 }
 </style>
 
+
+<!-- BHR PREMIUM NAVY VISUAL BACKGROUND -->
+
+<style id="bhr-premium-navy-visual-background">
+/* BHR visual refresh: layered navy atmosphere; layout and mobile geometry remain untouched. */
+html{background:#061326!important}
+body{
+  background:
+    radial-gradient(ellipse at 8% 8%,rgba(0,145,255,.17) 0,transparent 32%),
+    radial-gradient(ellipse at 92% 18%,rgba(0,92,190,.19) 0,transparent 34%),
+    radial-gradient(ellipse at 52% 72%,rgba(0,67,135,.16) 0,transparent 42%),
+    linear-gradient(138deg,#020916 0%,#071a32 38%,#09264a 70%,#041226 100%)!important;
+  background-attachment:fixed!important;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.20;
+  background-image:
+    linear-gradient(rgba(65,157,232,.12) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(65,157,232,.12) 1px,transparent 1px),
+    radial-gradient(circle at 50% 50%,transparent 0 34%,rgba(40,145,220,.14) 34.2%,transparent 34.6%),
+    radial-gradient(circle at 50% 50%,transparent 0 48%,rgba(40,145,220,.10) 48.2%,transparent 48.5%);
+  background-size:48px 48px,48px 48px,100% 100%,100% 100%;
+  background-position:center center;
+}
+body:after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.28;
+  background:
+    radial-gradient(ellipse at 0% 50%,rgba(0,154,255,.18),transparent 42%),
+    radial-gradient(ellipse at 100% 65%,rgba(0,104,210,.17),transparent 40%);
+}
+</style>
+
 </body>
 
 <style id="bhr-file-attachment-visibility-fix">
