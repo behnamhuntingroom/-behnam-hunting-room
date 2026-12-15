@@ -1429,6 +1429,23 @@ header .brand:hover .bhr-brand-emblem{
 }
 </style>
 <style id="bhr-header-emblem-removal">header .brand{gap:0!important}header .brand .bhr-brand-emblem{display:none!important;animation:none!important}</style>
+
+<style id="bhr-persistent-candlestick-background">
+/* Final override: earlier theme background shorthand was replacing background-image after initial paint. */
+:root:not([data-theme="light"]) body{
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221600%22%20height%3D%221000%22%20viewBox%3D%220%200%201600%201000%22%3E%0A%3Cg%20fill%3D%22none%22%20stroke%3D%22%238bb9df%22%20stroke-opacity%3D%22.14%22%20stroke-width%3D%222%22%3E%0A%3Cpath%20d%3D%22M0%20180H1600M0%20360H1600M0%20540H1600M0%20720H1600M0%20900H1600%22%2F%3E%0A%3Cpath%20d%3D%22M160%200V1000M320%200V1000M480%200V1000M640%200V1000M800%200V1000M960%200V1000M1120%200V1000M1280%200V1000M1440%200V1000%22%2F%3E%0A%3C%2Fg%3E%0A%3Cg%20stroke%3D%22%239bc9ec%22%20stroke-opacity%3D%22.27%22%20stroke-width%3D%224%22%20fill%3D%22%2370a9d5%22%20fill-opacity%3D%22.08%22%3E%0A%3Cpath%20d%3D%22M140%20690V470M140%20520V630h28V520z%20M260%20610V350M260%20405V550h28V405z%20M380%20560V300M380%20350V500h28V350z%20M500%20650V410M500%20450V590h28V450z%20M620%20520V230M620%20285V450h28V285z%20M740%20470V190M740%20235V400h28V235z%20M860%20550V310M860%20350V490h28V350z%20M980%20430V150M980%20200V365h28V200z%20M1100%20490V260M1100%20300V445h28V300z%20M1220%20390V110M1220%20165V330h28V165z%20M1340%20450V220M1340%20265V405h28V265z%20M1460%20340V80M1460%20130V285h28V130z%22%2F%3E%0A%3C%2Fg%3E%0A%3Cpath%20d%3D%22M50%20790L190%20720%20310%20750%20430%20610%20550%20655%20670%20500%20790%20545%20910%20410%201030%20455%201150%20320%201270%20365%201390%20220%201550%20115%22%20fill%3D%22none%22%20stroke%3D%22%23d7b45a%22%20stroke-opacity%3D%22.12%22%20stroke-width%3D%225%22%2F%3E%0A%3C%2Fsvg%3E"),
+    radial-gradient(ellipse at 14% 12%,rgba(54,132,202,.22),transparent 34%),
+    radial-gradient(ellipse at 88% 28%,rgba(25,105,160,.17),transparent 36%),
+    radial-gradient(ellipse at 52% 88%,rgba(35,91,145,.20),transparent 42%),
+    repeating-linear-gradient(132deg,transparent 0 86px,rgba(132,190,238,.025) 87px 88px,transparent 89px 172px),
+    linear-gradient(125deg,#050f1e 0%,#091a30 28%,#102b49 58%,#0b2039 78%,#061426 100%)!important;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,repeat,no-repeat!important;
+  background-position:center center,center,center,center,center,center!important;
+  background-size:cover,cover,cover,cover,auto,cover!important;
+  background-attachment:fixed!important;
+}
+</style>
+
 </head>
 <body>
 <header>
