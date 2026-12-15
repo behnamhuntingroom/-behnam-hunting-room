@@ -7748,3 +7748,129 @@ body:before{
 }
 
 </style>
+
+<style id="bhr-mobile-hunter-tools-sleek">
+/* Mobile: show HUNTER TOOLS right below MARKET WATCH with a sleeker,
+   less crowded presentation while leaving desktop and page content untouched. */
+@media (max-width: 1050px) {
+  #bhr-home-market-workspace > .market-sidebar.bhr-home-shortcuts-sidebar {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #bhr-home-market-workspace > .market-sidebar.bhr-home-shortcuts-sidebar > .bhr-market-watch-toggle {
+    order: 1 !important;
+  }
+  #bhr-home-market-workspace > .market-sidebar.bhr-home-shortcuts-sidebar > .bhr-home-shortcuts {
+    order: 2 !important;
+  }
+  #bhr-home-market-workspace > .market-sidebar.bhr-home-shortcuts-sidebar > .bhr-tools-sidebar {
+    order: 3 !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #bhr-home-market-workspace .bhr-tools-sidebar .bhr-hunter-tools-toggle {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    cursor: pointer !important;
+    text-align: center !important;
+    font: inherit !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+  }
+  #bhr-home-market-workspace .bhr-tools-sidebar .bhr-tools-list[hidden] {
+    display: none !important;
+  }
+  #bhr-home-market-workspace .bhr-tools-sidebar .bhr-tools-list:not([hidden]) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    margin: 0 0 10px !important;
+    animation: bhrMarketWatchReveal .2s ease-out both;
+  }
+  #bhr-home-market-workspace .bhr-home-shortcuts:not([hidden]) {
+    gap: 7px !important;
+    margin: 0 0 10px !important;
+  }
+  #bhr-home-market-workspace .bhr-tools-sidebar-title,
+  #bhr-home-market-workspace .market-sidebar.bhr-home-shortcuts-sidebar > .bhr-tools-sidebar-title {
+    margin: 0 0 8px !important;
+    padding: 10px 44px !important;
+    border-radius: 12px !important;
+    font-size: 13px !important;
+    letter-spacing: .9px !important;
+  }
+  #bhr-home-market-workspace .bhr-tools-sidebar-title span,
+  #bhr-home-market-workspace .market-sidebar.bhr-home-shortcuts-sidebar > .bhr-tools-sidebar-title span {
+    margin-top: 2px !important;
+    font-size: 10px !important;
+  }
+  #bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
+    flex-basis: 28px !important;
+    right: 10px !important;
+  }
+  #bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
+  #bhr-home-market-workspace .bhr-home-shortcuts-sidebar .bhr-shortcut,
+  #bhr-home-market-workspace .bhr-tools-sidebar .bhr-tool-card {
+    display: grid !important;
+    grid-template-columns: 24px minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important;
+    column-gap: 6px !important;
+    row-gap: 1px !important;
+    min-width: 0 !important;
+    min-height: 50px !important;
+    padding: 8px 8px !important;
+    border-radius: 11px !important;
+    text-align: right !important;
+    box-sizing: border-box !important;
+  }
+  #bhr-home-market-workspace .bhr-tools-sidebar .bhr-tool-card {
+    border: 1px solid rgba(75,153,226,.34) !important;
+    background: var(--card) !important;
+    box-shadow: 0 6px 16px rgba(0,0,0,.18) !important;
+  }
+  #bhr-home-market-workspace .bhr-tools-sidebar .bhr-tool-card > span {
+    grid-column: 1 !important;
+    grid-row: 1 / span 2 !important;
+    display: grid !important;
+    place-items: center !important;
+    width: 22px !important;
+    height: 22px !important;
+    border-radius: 7px !important;
+    font-size: 14px !important;
+    color: #7dbaff !important;
+    background: rgba(35,139,255,.10) !important;
+  }
+  #bhr-home-market-workspace .bhr-tools-sidebar .bhr-tool-card strong {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    color: var(--gold2) !important;
+  }
+  #bhr-home-market-workspace .bhr-tools-sidebar .bhr-tool-card small {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    font-size: 9px !important;
+    line-height: 1.35 !important;
+    color: var(--muted) !important;
+  }
+  #bhr-home-market-workspace .bhr-tools-sidebar .bhr-tool-card.bhr-expanded {
+    grid-column: 1 / -1 !important;
+  }
+}
+</style>
