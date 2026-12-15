@@ -1296,33 +1296,53 @@ header nav .bhr-site-search-toggle svg{width:17px;height:17px;fill:none;stroke:c
 
 
 <style id="bhr-animated-monogram-label">
+/* Premium BHR hunter insignia — hero-only visual treatment */
 .bhr-animated-mark{
- position:relative;display:flex;align-items:center;justify-content:center;
- width:112px;height:48px;margin:0 auto 17px;overflow:hidden;isolation:isolate;
- border:1px solid rgba(226,190,99,.78);border-radius:13px;
- background:linear-gradient(135deg,rgba(5,17,34,.96),rgba(17,43,69,.94) 55%,rgba(5,17,34,.98));
- box-shadow:0 0 0 1px rgba(226,190,99,.12),0 7px 24px rgba(0,0,0,.24),0 0 22px rgba(226,190,99,.16);
-}
-.bhr-animated-mark span{
- position:relative;z-index:2;direction:ltr;font-family:Arial,sans-serif;
- font-size:25px;font-weight:900;letter-spacing:5px;padding-left:5px;
- color:#f5d987;text-shadow:0 0 7px rgba(255,218,132,.48),0 0 18px rgba(226,190,99,.34);
+ position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ width:190px;height:76px;box-sizing:border-box;margin:7px auto 19px;overflow:hidden;
+ border:1px solid rgba(238,202,112,.88);
+ clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(255,222,143,.22),transparent 58%),
+  linear-gradient(145deg,#071426 0%,#173653 48%,#071426 100%);
+ box-shadow:0 10px 28px rgba(0,0,0,.32),0 0 24px rgba(215,180,90,.22),inset 0 0 20px rgba(215,180,90,.10);
 }
 .bhr-animated-mark:before{
- content:"";position:absolute;z-index:1;top:-65%;left:-55%;width:38%;height:230%;
- transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,244,204,.7),transparent);
- filter:blur(2px);animation:bhrMarkSweep 3.8s ease-in-out infinite;
+ content:"";position:absolute;inset:5px;z-index:0;
+ border:1px solid rgba(238,202,112,.34);
+ clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);
+}
+.bhr-animated-mark:after{
+ content:"";position:absolute;z-index:1;top:-75%;left:-45%;width:30%;height:250%;
+ transform:rotate(24deg);
+ background:linear-gradient(90deg,transparent,rgba(255,247,213,.78),rgba(255,222,143,.18),transparent);
+ filter:blur(2px);animation:bhrMarkSweep 4.2s ease-in-out infinite;
+}
+.bhr-animated-mark span{
+ position:relative;z-index:2;display:block;direction:ltr;
+ font-family:Arial,sans-serif;font-size:39px;line-height:1;font-weight:950;
+ letter-spacing:9px;padding-left:9px;
+ color:#f6dfa0;
+ background:linear-gradient(180deg,#fff1bf 5%,#e9c66e 48%,#a97925 100%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 1px 0 rgba(255,244,197,.25)) drop-shadow(0 0 9px rgba(245,207,112,.48));
 }
 .bhr-animated-mark i{
- position:absolute;inset:3px;border:1px solid rgba(255,224,151,.14);border-radius:10px;pointer-events:none;
+ position:absolute;z-index:2;bottom:11px;width:62px;height:1px;
+ background:linear-gradient(90deg,transparent,#e8c66f,transparent);
 }
-@keyframes bhrMarkSweep{0%,18%{left:-55%;opacity:0}32%{opacity:.9}68%,100%{left:125%;opacity:0}}
+.bhr-animated-mark i:after{
+ content:"BEHNAM HUNTING ROOM";position:absolute;top:5px;left:50%;transform:translateX(-50%);
+ width:150px;text-align:center;white-space:nowrap;
+ color:rgba(245,222,165,.78);font:700 7px/1 Arial,sans-serif;letter-spacing:2.4px;
+}
+@keyframes bhrMarkSweep{0%,20%{left:-45%;opacity:0}34%{opacity:.9}72%,100%{left:125%;opacity:0}}
 :root[data-theme="light"] .bhr-animated-mark{
- background:linear-gradient(135deg,#14283d,#234b6b 58%,#10243a);
- box-shadow:0 7px 20px rgba(38,51,65,.18),0 0 18px rgba(128,91,18,.16);
+ background:radial-gradient(ellipse at 50% 0%,rgba(255,231,173,.28),transparent 60%),linear-gradient(145deg,#10263d,#244a69 52%,#10263d);
+ box-shadow:0 9px 24px rgba(38,51,65,.2),0 0 20px rgba(128,91,18,.18),inset 0 0 16px rgba(255,224,151,.1);
 }
-@media(max-width:600px){.bhr-animated-mark{width:98px;height:43px;margin-bottom:14px}.bhr-animated-mark span{font-size:22px}}
-@media(prefers-reduced-motion:reduce){.bhr-animated-mark:before{animation:none;display:none}}
+@media(max-width:600px){.bhr-animated-mark{width:166px;height:68px;margin:5px auto 16px}.bhr-animated-mark span{font-size:34px}}
+@media(prefers-reduced-motion:reduce){.bhr-animated-mark:after{animation:none;display:none}}
 </style>
 
 </head>
