@@ -3458,25 +3458,36 @@ if(workspace&&marketSidebar){
   hunterToolsList.style.setProperty("display",isOpen?"none":"grid","important");
   hunterToolsTitle.classList.toggle("is-open",!isOpen);
  });
+ const marketWatchTitle=marketSidebar.querySelector(".bhr-market-watch-toggle:not(.bhr-hunter-tools-toggle)");
  const closeSidebarPanel=(title,panel)=>{
+  if(!title||!panel)return;
   title.setAttribute("aria-expanded","false");
   panel.hidden=true;
   panel.style.setProperty("display","none","important");
   title.classList.remove("is-open");
  };
- const closeDesktopSidebarPanelsOutside=event=>{
-  if(!window.matchMedia("(min-width:761px)").matches)return;
+ const closeSidebarPanelsOutside=event=>{
   const path=typeof event.composedPath==="function"?event.composedPath():[];
-  const contains=node=>node.contains(event.target)||path.includes(node);
-  if(shortcutsTitle.getAttribute("aria-expanded")==="true"&&!contains(shortcutsTitle)&&!contains(shortcuts)){
-   closeSidebarPanel(shortcutsTitle,shortcuts);
+  const target=event.target instanceof Node?event.target:null;
+  const contains=node=>Boolean(node&&((target&&node.contains(target))||path.includes(node)));
+  if(marketWatchTitle&&marketWatchTitle.getAttribute("aria-expanded")==="true"&&!contains(marketWatchTitle)&&!contains(shortcuts)){
+   closeSidebarPanel(marketWatchTitle,shortcuts);
   }
-  if(hunterToolsTitle.getAttribute("aria-expanded")==="true"&&!contains(toolsSidebar)){
+  if(hunterToolsTitle&&hunterToolsTitle.getAttribute("aria-expanded")==="true"&&!contains(toolsSidebar)){
    closeSidebarPanel(hunterToolsTitle,hunterToolsList);
   }
  };
- window.addEventListener("pointerdown",closeDesktopSidebarPanelsOutside,true);
- window.addEventListener("click",closeDesktopSidebarPanelsOutside,true);
+ window.addEventListener("pointerdown",closeSidebarPanelsOutside,true);
+ window.addEventListener("click",closeSidebarPanelsOutside,true);
+ window.addEventListener("blur",()=>{
+  window.setTimeout(()=>{
+   const active=document.activeElement;
+   if(active&&active.tagName==="IFRAME"&&!marketSidebar.contains(active)){
+    closeSidebarPanel(marketWatchTitle,shortcuts);
+    closeSidebarPanel(hunterToolsTitle,hunterToolsList);
+   }
+  },0);
+ });
  const hunterActiveCard=()=>toolsSidebar.querySelector('.bhr-tool-card.bhr-expanded');
  const hunterToolNames=[
   ["watchlist","واچ‌لیست هوشمند","پیگیری نمادهای منتخب"],
@@ -7595,29 +7606,37 @@ header .brand .bhr-brand-emblem img{
 
 
 <style id="bhr-stable-collapsible-sidebars">
-/* Desktop: keep both side columns at a fixed height so opening or
-   collapsing their lists cannot resize the workspace row or shift
-   the central page content. Scroll long sidebar contents internally. */
+/* Desktop: preserve the exact sidebar grid height so the central hero and
+   page layout stay in place, while using overflow:visible so opened
+   Hunter Tools / Market Watch lists display completely with no scrollbar. */
 @media (min-width: 1051px) {
   #bhr-home-market-workspace {
     align-items: start !important;
     grid-auto-rows: minmax(0, 1fr) !important;
   }
-  #bhr-home-market-workspace > .market-sidebar.bhr-home-shortcuts-sidebar,
-  #bhr-home-market-workspace > .bhr-tools-sidebar {
+  #bhr-home-market-workspace > .market-sidebar.bhr-home-shortcuts-sidebar {
+    position: relative !important;
+    z-index: 40 !important;
     height: min(70vh, 640px) !important;
     min-height: min(420px, calc(100vh - 140px)) !important;
-    max-height: calc(100vh - 140px) !important;
+    max-height: none !important;
     box-sizing: border-box !important;
     align-self: start !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    overscroll-behavior: contain !important;
-    scrollbar-gutter: stable !important;
+    overflow: visible !important;
+    scrollbar-gutter: auto !important;
+  }
+  #bhr-home-market-workspace .bhr-tools-sidebar {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
   }
   #bhr-home-market-workspace > .market-sidebar.bhr-home-shortcuts-sidebar > .bhr-home-shortcuts,
-  #bhr-home-market-workspace > .bhr-tools-sidebar > .bhr-tools-list {
+  #bhr-home-market-workspace .bhr-tools-sidebar > .bhr-tools-list {
     min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
   }
 }
 </style>
@@ -7694,24 +7713,38 @@ body:before{
   background:linear-gradient(135deg,#245b87,#17436a 55%,#12334f)!important;
 }
 
-/* BHR full-site navy gradient + subtle geometric wave texture.
+/* BHR full-site navy gradient + non-repeating bespoke trading/radar backdrop.
    Background-only treatment: preserves component layout and mobile rules. */
 :root:not([data-theme="light"]) body{
   background:
-    radial-gradient(ellipse at 14% 12%,rgba(54,132,202,.22),transparent 34%),
-    radial-gradient(ellipse at 88% 28%,rgba(25,105,160,.17),transparent 36%),
-    radial-gradient(ellipse at 52% 88%,rgba(35,91,145,.20),transparent 42%),
-    repeating-linear-gradient(132deg,transparent 0 86px,rgba(132,190,238,.025) 87px 88px,transparent 89px 172px),
+    radial-gradient(ellipse at 14% 12%,rgba(54,132,202,.24),transparent 36%),
+    radial-gradient(ellipse at 86% 24%,rgba(19,139,104,.16),transparent 34%),
+    radial-gradient(ellipse at 52% 88%,rgba(35,91,145,.22),transparent 44%),
     linear-gradient(125deg,#050f1e 0%,#091a30 28%,#102b49 58%,#0b2039 78%,#061426 100%)!important;
   background-attachment:fixed!important;
   background-size:cover!important;
 }
 :root:not([data-theme="light"]) body:before{
-  background:
-    radial-gradient(ellipse at 50% 0%,rgba(83,161,226,.10),transparent 52%),
-    radial-gradient(ellipse at 0% 72%,rgba(44,118,177,.07),transparent 34%),
-    radial-gradient(ellipse at 100% 82%,rgba(57,137,190,.06),transparent 32%),
-    repeating-linear-gradient(35deg,transparent 0 118px,rgba(153,203,240,.018) 119px 120px,transparent 121px 238px)!important;
+  background-image:
+    radial-gradient(ellipse at 50% 0%,rgba(83,161,226,.12),transparent 52%),
+    radial-gradient(ellipse at 12% 76%,rgba(16,185,129,.08),transparent 34%),
+    radial-gradient(ellipse at 92% 78%,rgba(215,180,90,.06),transparent 32%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice' fill='none'%3E%3Cg stroke='%2384beee' stroke-opacity='.04' stroke-width='1'%3E%3Cpath d='M0 210H1600M0 450H1600M0 690H1600'/%3E%3Cpath d='M320 0V900M800 0V900M1280 0V900'/%3E%3C/g%3E%3Cpath d='M-40 760C220 690 360 560 590 595C820 630 960 390 1210 340C1380 306 1495 215 1640 165' stroke='%2358aaff' stroke-opacity='.12' stroke-width='1.8'/%3E%3Cpath d='M-40 825C260 765 440 650 690 660C920 668 1120 475 1350 420C1470 392 1550 330 1640 290' stroke='%2310b981' stroke-opacity='.09' stroke-width='1.3' stroke-dasharray='7 9'/%3E%3Cpath d='M120 140C390 190 540 310 780 285C1010 262 1190 150 1540 95' stroke='%239bcfff' stroke-opacity='.055' stroke-width='1.1'/%3E%3Cg stroke='%23ef4444' stroke-opacity='.16' stroke-width='1.2'%3E%3Cpath d='M180 650V715M300 635V690M1080 410V495M1275 280V385'/%3E%3Crect x='172' y='665' width='16' height='32' rx='2' fill='%23ef4444' fill-opacity='.09'/%3E%3Crect x='292' y='648' width='16' height='26' rx='2' fill='%23ef4444' fill-opacity='.085'/%3E%3Crect x='1071' y='432' width='18' height='42' rx='2' fill='%23ef4444' fill-opacity='.095'/%3E%3Crect x='1266' y='305' width='18' height='54' rx='2' fill='%23ef4444' fill-opacity='.095'/%3E%3C/g%3E%3Cg stroke='%2310b981' stroke-opacity='.17' stroke-width='1.2'%3E%3Cpath d='M240 620V695M360 590V665M1145 365V455M1210 330V430M1340 245V345M1405 205V305'/%3E%3Crect x='232' y='636' width='16' height='38' rx='2' fill='%2310b981' fill-opacity='.095'/%3E%3Crect x='352' y='608' width='16' height='40' rx='2' fill='%2310b981' fill-opacity='.1'/%3E%3Crect x='1136' y='386' width='18' height='46' rx='2' fill='%2310b981' fill-opacity='.1'/%3E%3Crect x='1201' y='354' width='18' height='50' rx='2' fill='%2310b981' fill-opacity='.1'/%3E%3Crect x='1331' y='268' width='18' height='48' rx='2' fill='%2310b981' fill-opacity='.105'/%3E%3Crect x='1396' y='225' width='18' height='52' rx='2' fill='%2310b981' fill-opacity='.105'/%3E%3C/g%3E%3Cg stroke='%23d7b45a' stroke-opacity='.075'%3E%3Ccircle cx='1260' cy='250' r='165' stroke-width='1' stroke-dasharray='5 8'/%3E%3Ccircle cx='1260' cy='250' r='105' stroke-width='1'/%3E%3Ccircle cx='1260' cy='250' r='44' stroke-width='1' stroke-dasharray='2 5'/%3E%3Cpath d='M1260 65V435M1075 250H1445' stroke-opacity='.045' stroke-width='1'/%3E%3Ccircle cx='1260' cy='250' r='4' fill='%23d7b45a' fill-opacity='.12' stroke='none'/%3E%3C/g%3E%3Ccircle cx='590' cy='595' r='4' fill='%2358aaff' fill-opacity='.18'/%3E%3Ccircle cx='1210' cy='340' r='4.5' fill='%2310b981' fill-opacity='.18'/%3E%3Ccircle cx='780' cy='285' r='3.5' fill='%239bcfff' fill-opacity='.15'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;
+  background-position:center!important;
+  background-size:cover!important;
+}
+@media (max-width: 760px) {
+  :root:not([data-theme="light"]) body {
+    background-attachment:scroll!important;
+  }
+  :root:not([data-theme="light"]) body:before {
+    background-image:
+      radial-gradient(ellipse at 50% 0%,rgba(83,161,226,.12),transparent 55%),
+      radial-gradient(ellipse at 14% 78%,rgba(16,185,129,.08),transparent 38%),
+      radial-gradient(ellipse at 88% 72%,rgba(215,180,90,.06),transparent 35%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 840' preserveAspectRatio='xMidYMid slice' fill='none'%3E%3Cg stroke='%2384beee' stroke-opacity='.04' stroke-width='1'%3E%3Cpath d='M0 210H420M0 420H420M0 630H420'/%3E%3Cpath d='M105 0V840M210 0V840M315 0V840'/%3E%3C/g%3E%3Cpath d='M-20 690C75 635 140 540 225 560C305 578 345 415 440 355' stroke='%2358aaff' stroke-opacity='.12' stroke-width='1.5'/%3E%3Cpath d='M-20 740C90 695 165 620 250 625C335 630 375 495 440 450' stroke='%2310b981' stroke-opacity='.09' stroke-width='1.2' stroke-dasharray='6 8'/%3E%3Cg stroke='%23ef4444' stroke-opacity='.16' stroke-width='1.1'%3E%3Cpath d='M68 585V645M156 530V585M296 395V465'/%3E%3Crect x='62' y='600' width='12' height='28' rx='2' fill='%23ef4444' fill-opacity='.09'/%3E%3Crect x='150' y='544' width='12' height='24' rx='2' fill='%23ef4444' fill-opacity='.085'/%3E%3Crect x='290' y='412' width='12' height='34' rx='2' fill='%23ef4444' fill-opacity='.095'/%3E%3C/g%3E%3Cg stroke='%2310b981' stroke-opacity='.17' stroke-width='1.1'%3E%3Cpath d='M112 555V622M200 505V572M248 440V515M344 355V430'/%3E%3Crect x='106' y='570' width='12' height='32' rx='2' fill='%2310b981' fill-opacity='.095'/%3E%3Crect x='194' y='522' width='12' height='32' rx='2' fill='%2310b981' fill-opacity='.1'/%3E%3Crect x='242' y='458' width='12' height='36' rx='2' fill='%2310b981' fill-opacity='.1'/%3E%3Crect x='338' y='372' width='12' height='38' rx='2' fill='%2310b981' fill-opacity='.105'/%3E%3C/g%3E%3Cg stroke='%23d7b45a' stroke-opacity='.075'%3E%3Ccircle cx='310' cy='210' r='84' stroke-width='1' stroke-dasharray='4 6'/%3E%3Ccircle cx='310' cy='210' r='50' stroke-width='1'/%3E%3Ccircle cx='310' cy='210' r='3' fill='%23d7b45a' fill-opacity='.12' stroke='none'/%3E%3C/g%3E%3C/svg%3E")!important;
+  }
 }
 
 </style>
