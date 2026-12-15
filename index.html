@@ -1294,6 +1294,37 @@ header nav .bhr-site-search-toggle svg{width:17px;height:17px;fill:none;stroke:c
 .bhr-liquidation-dashboard{display:grid;gap:15px;min-width:0}.bhr-liquidation-status{display:flex;align-items:center;gap:9px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:#ffffff08;font-size:12px}.bhr-liquidation-status i{width:9px;height:9px;border-radius:50%;background:#d6a442;flex:0 0 auto}.bhr-liquidation-status i.live{background:#20c77a;box-shadow:0 0 12px #20c77a}.bhr-liquidation-status small{margin-right:auto;color:var(--muted)}.bhr-liquidation-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.bhr-liquidation-stats article{display:grid;gap:7px;min-width:0;padding:15px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.bhr-liquidation-stats article small{font-size:11px;color:var(--muted)}.bhr-liquidation-stats article b{font-size:clamp(16px,2.4vw,23px);direction:ltr;text-align:right;color:var(--gold2);overflow-wrap:anywhere}.bhr-liquidation-stats article span{font-size:10px;color:var(--muted)}.bhr-liquidation-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.bhr-liquidation-toolbar b{color:var(--gold2)}.bhr-liquidation-toolbar select{padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font:inherit;font-size:12px}.bhr-liquidation-table-wrap{width:100%;overflow:auto;border:1px solid var(--line);border-radius:12px}.bhr-liquidation-table{width:100%;min-width:570px;border-collapse:collapse;font-size:12px}.bhr-liquidation-table th,.bhr-liquidation-table td{padding:11px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.bhr-liquidation-table th{color:var(--gold2);background:#ffffff08}.bhr-liquidation-table td{color:var(--text)}.bhr-liq-side{display:inline-block;padding:3px 8px;border-radius:7px;font-size:10px;font-weight:800}.bhr-liq-side.long{color:#ff8c8c;background:#ff45451a}.bhr-liq-side.short{color:#68dba4;background:#20c77a1a}@media(max-width:600px){.bhr-liquidation-stats{grid-template-columns:1fr}.bhr-liquidation-stats article{grid-template-columns:1fr auto;align-items:center}.bhr-liquidation-stats article small{grid-column:1/-1}.bhr-liquidation-stats article b{grid-column:2;grid-row:2}.bhr-liquidation-stats article span{grid-column:1;grid-row:2}}
 </style>
 
+
+<style id="bhr-animated-monogram-label">
+.bhr-animated-mark{
+ position:relative;display:flex;align-items:center;justify-content:center;
+ width:112px;height:48px;margin:0 auto 17px;overflow:hidden;isolation:isolate;
+ border:1px solid rgba(226,190,99,.78);border-radius:13px;
+ background:linear-gradient(135deg,rgba(5,17,34,.96),rgba(17,43,69,.94) 55%,rgba(5,17,34,.98));
+ box-shadow:0 0 0 1px rgba(226,190,99,.12),0 7px 24px rgba(0,0,0,.24),0 0 22px rgba(226,190,99,.16);
+}
+.bhr-animated-mark span{
+ position:relative;z-index:2;direction:ltr;font-family:Arial,sans-serif;
+ font-size:25px;font-weight:900;letter-spacing:5px;padding-left:5px;
+ color:#f5d987;text-shadow:0 0 7px rgba(255,218,132,.48),0 0 18px rgba(226,190,99,.34);
+}
+.bhr-animated-mark:before{
+ content:"";position:absolute;z-index:1;top:-65%;left:-55%;width:38%;height:230%;
+ transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,244,204,.7),transparent);
+ filter:blur(2px);animation:bhrMarkSweep 3.8s ease-in-out infinite;
+}
+.bhr-animated-mark i{
+ position:absolute;inset:3px;border:1px solid rgba(255,224,151,.14);border-radius:10px;pointer-events:none;
+}
+@keyframes bhrMarkSweep{0%,18%{left:-55%;opacity:0}32%{opacity:.9}68%,100%{left:125%;opacity:0}}
+:root[data-theme="light"] .bhr-animated-mark{
+ background:linear-gradient(135deg,#14283d,#234b6b 58%,#10243a);
+ box-shadow:0 7px 20px rgba(38,51,65,.18),0 0 18px rgba(128,91,18,.16);
+}
+@media(max-width:600px){.bhr-animated-mark{width:98px;height:43px;margin-bottom:14px}.bhr-animated-mark span{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.bhr-animated-mark:before{animation:none;display:none}}
+</style>
+
 </head>
 <body>
 <header>
@@ -1323,6 +1354,7 @@ header nav .bhr-site-search-toggle svg{width:17px;height:17px;fill:none;stroke:c
 <main>
 <div class="wrap hero" id="home">
 <div class="eyebrow">TRADE • LEARN • PROFIT</div>
+<div class="bhr-animated-mark" role="img" aria-label="BHR — Behnam Hunting Room"><span>BHR</span><i></i></div>
 <h1 data-fa="اتاق شکار بهنام" data-en="BEHNAM HUNTING ROOM">اتاق شکار بهنام</h1>
 <p data-fa="تحلیل بازار، آموزش و بررسی سناریوهای معاملاتی با تمرکز بر طلا، نزدک و رمزارزها." data-en="Market analysis, education and trading scenarios focused on Gold, Nasdaq and Crypto.">تحلیل بازار، آموزش و بررسی سناریوهای معاملاتی با تمرکز بر طلا، نزدک و رمزارزها.</p>
 <div class="btn bhr-hunt-slogan" role="note" aria-label="ما شکارچی فرصت‌ها هستیم نه دنبال‌کننده قیمت‌ها" data-fa="ما شکارچی فرصت‌ها هستیم نه دنبال‌کننده قیمت‌ها" data-en="We hunt opportunities, not prices"><span class="bhr-hunt-track"><span>ما شکارچی فرصت‌ها هستیم نه دنبال‌کننده قیمت‌ها</span></span></div>
