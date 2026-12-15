@@ -1362,6 +1362,58 @@ header .brand .bhr-brand-huntingroom{color:#f2d98b!important}
 @media(prefers-reduced-motion:reduce){header .brand .bhr-brand-emblem{animation:none!important}}
 </style>
 
+<style id="bhr-brand-motion-signature">
+/* Final BHR trademark: remove duplicate spinning badge and animate the actual heraldic emblem. */
+header .brand:before{display:none!important;content:none!important;animation:none!important}
+header .brand .bhr-brand-emblem{
+  transform-origin:50% 55%!important;
+  transform-style:preserve-3d!important;
+  animation:bhrTrademarkFloat 5.2s ease-in-out infinite,bhrTrademarkGlow 3.4s ease-in-out infinite!important;
+  will-change:transform,filter;
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.42)) drop-shadow(0 0 7px rgba(235,195,104,.18))!important;
+}
+header .brand .bhr-brand-emblem:after{
+  content:""!important;position:absolute!important;z-index:3!important;
+  top:5px!important;bottom:5px!important;left:-65%!important;width:34%!important;
+  pointer-events:none!important;transform:skewX(-22deg)!important;
+  background:linear-gradient(90deg,transparent,rgba(255,255,235,.78),rgba(255,220,140,.22),transparent)!important;
+  filter:blur(1px)!important;
+  animation:bhrTrademarkSweep 4.8s ease-in-out infinite!important;
+}
+header .brand .bhr-brand-emblem svg{transition:filter .4s ease!important}
+header .brand:hover .bhr-brand-emblem{
+  animation:bhrTrademarkHover 1.8s ease-in-out infinite!important;
+  filter:drop-shadow(0 5px 8px rgba(0,0,0,.45)) drop-shadow(0 0 13px rgba(245,211,125,.52))!important;
+}
+@keyframes bhrTrademarkFloat{
+  0%,100%{transform:translateY(0) rotateY(-5deg) rotateZ(-1deg)}
+  50%{transform:translateY(-4px) rotateY(5deg) rotateZ(1deg)}
+}
+@keyframes bhrTrademarkGlow{
+  0%,100%{filter:drop-shadow(0 3px 5px rgba(0,0,0,.42)) drop-shadow(0 0 6px rgba(235,195,104,.16))}
+  50%{filter:drop-shadow(0 4px 7px rgba(0,0,0,.4)) drop-shadow(0 0 14px rgba(245,211,125,.48))}
+}
+@keyframes bhrTrademarkSweep{
+  0%,18%{left:-65%;opacity:0}
+  34%{opacity:.9}
+  62%,100%{left:135%;opacity:0}
+}
+@keyframes bhrTrademarkHover{
+  0%,100%{transform:translateY(-1px) rotateY(-7deg) scale(1)}
+  50%{transform:translateY(-5px) rotateY(7deg) scale(1.045)}
+}
+:root[data-theme="light"] header .brand .bhr-brand-emblem{
+  filter:drop-shadow(0 3px 5px rgba(35,55,75,.22)) drop-shadow(0 0 8px rgba(155,112,35,.22))!important;
+}
+@media(max-width:600px){
+  header .brand .bhr-brand-emblem{animation:bhrTrademarkFloat 5.8s ease-in-out infinite!important}
+}
+@media(prefers-reduced-motion:reduce){
+  header .brand .bhr-brand-emblem,header .brand .bhr-brand-emblem:after{
+    animation:none!important;will-change:auto!important;
+  }
+}
+</style>
 </head>
 <body>
 <header>
@@ -1391,10 +1443,8 @@ header .brand .bhr-brand-huntingroom{color:#f2d98b!important}
 <main>
 <div class="wrap hero" id="home">
 <div class="eyebrow">TRADE • LEARN • PROFIT</div>
-<div class="bhr-animated-mark" role="img" aria-label="BHR — Behnam Hunting Room"><span>BHR</span><i></i></div>
 <h1 data-fa="اتاق شکار بهنام" data-en="BEHNAM HUNTING ROOM">اتاق شکار بهنام</h1>
 <p data-fa="تحلیل بازار، آموزش و بررسی سناریوهای معاملاتی با تمرکز بر طلا، نزدک و رمزارزها." data-en="Market analysis, education and trading scenarios focused on Gold, Nasdaq and Crypto.">تحلیل بازار، آموزش و بررسی سناریوهای معاملاتی با تمرکز بر طلا، نزدک و رمزارزها.</p>
-<div class="btn bhr-hunt-slogan" role="note" aria-label="ما شکارچی فرصت‌ها هستیم نه دنبال‌کننده قیمت‌ها" data-fa="ما شکارچی فرصت‌ها هستیم نه دنبال‌کننده قیمت‌ها" data-en="We hunt opportunities, not prices"><span class="bhr-hunt-track"><span>ما شکارچی فرصت‌ها هستیم نه دنبال‌کننده قیمت‌ها</span></span></div>
 
 </div>
 <section class="bhr-price-banner" aria-label="قیمت زنده به تومان">
