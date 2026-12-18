@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>اتاق شکار بهنام | BEHNAM HUNTING ROOM</title>
 <meta name="description" content="اتاق شکار بهنام؛ تحلیل، آموزش و بررسی بازارهای مالی">
+<link rel="canonical" href="https://behnamhunter.ir/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="BEHNAM HUNTING ROOM">
+<meta property="og:title" content="اتاق شکار بهنام | BEHNAM HUNTING ROOM">
+<meta property="og:description" content="تحلیل بازار، آموزش والیوم تریدینگ و ابزارهای معامله‌گری">
+<meta property="og:url" content="https://behnamhunter.ir/">
+<meta property="og:image" content="https://behnamhunter.ir/bhr-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="اتاق شکار بهنام | BEHNAM HUNTING ROOM">
+<meta name="twitter:description" content="تحلیل بازار، آموزش والیوم تریدینگ و ابزارهای معامله‌گری">
+<meta name="twitter:image" content="https://behnamhunter.ir/bhr-logo.png">
 <style>
 :root{color-scheme:dark;--gold:#d7b45a;--gold2:#f2d98b;--bg:#080909;--panel:rgba(255,255,255,.055);--line:rgba(215,180,90,.25);--muted:#b8b8b8;--text:#f5f1e7;--header:rgba(16,17,17,.58);--card:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));--goldGlow:rgba(215,180,90,.16)}
 :root[data-theme="light"]{color-scheme:light;--gold:#805b12;--gold2:#76500b;--goldGlow:rgba(128,91,18,.12);--bg:#f3f0e8;--text:#191711;--muted:#5d5a52;--header:rgba(255,255,255,.72);--panel:rgba(255,255,255,.75);--line:rgba(160,119,35,.32);--card:linear-gradient(145deg,rgba(255,255,255,.95),rgba(235,229,214,.85))}
@@ -3517,9 +3529,63 @@ if(workspace&&marketSidebar){
  hunterToolPage.setAttribute("aria-modal","true");
  hunterToolPage.setAttribute("aria-label","ابزار اتاق شکار");
  /* Every Hunter Tool opens in the same independent full-page workspace. */
+ const hunterSyncKeys=["watchlist","alerts","journal","symbol","structure"];
+ let hunterSyncTimer=null;
+ const hunterReadAllLocal=()=>{
+  const out={};
+  hunterSyncKeys.forEach(k=>{try{const v=JSON.parse(localStorage.getItem("bhrHunter_"+k)||"[]");if(Array.isArray(v)&&v.length)out[k]=v;}catch(e){}});
+  return out;
+ };
+ const hunterPushToSupabase=()=>{
+  if(!window.BHR_SUPABASE||!window.BHR_SUPABASE_READY)return;
+  window.clearTimeout(hunterSyncTimer);
+  hunterSyncTimer=window.setTimeout(async()=>{
+   try{
+    const res=await window.BHR_SUPABASE.auth.getSession();
+    const session=res&&res.data&&res.data.session;
+    if(!session||!session.user)return;
+    await window.BHR_SUPABASE.auth.updateUser({data:{bhr_hunter_tools:hunterReadAllLocal()}});
+   }catch(e){}
+  },600);
+ };
+ const hunterPullFromSupabase=session=>{
+  const remote=session&&session.user&&session.user.user_metadata&&session.user.user_metadata.bhr_hunter_tools;
+  if(!remote||typeof remote!=="object"){
+   if(session&&session.user&&Object.keys(hunterReadAllLocal()).length)hunterPushToSupabase();
+   return;
+  }
+  let changed=false;
+  hunterSyncKeys.forEach(k=>{
+   const rList=Array.isArray(remote[k])?remote[k]:[];
+   if(!rList.length)return;
+   let lList=[];
+   try{lList=JSON.parse(localStorage.getItem("bhrHunter_"+k)||"[]");if(!Array.isArray(lList))lList=[];}catch(e){lList=[];}
+   const seen=new Set(lList.map(item=>JSON.stringify(item)));
+   const merged=[...lList];
+   rList.forEach(item=>{const sig=JSON.stringify(item);if(!seen.has(sig)){seen.add(sig);merged.push(item);changed=true;}});
+   if(changed)try{localStorage.setItem("bhrHunter_"+k,JSON.stringify(merged));}catch(e){}
+  });
+  if(changed){
+   const active=hunterActiveCard&&hunterActiveCard();
+   if(active&&active.dataset&&active.dataset.hunterTool&&typeof hunterOpen==="function"){
+    hunterOpen(active.dataset.hunterTool);
+   }
+  }
+ };
+ window.addEventListener("bhr:auth-state",e=>{
+  const s=e&&e.detail&&e.detail.session;
+  if(s)hunterPullFromSupabase(s);
+ });
+ window.addEventListener("bhr:supabase-ready",async()=>{
+  try{
+   const res=await window.BHR_SUPABASE.auth.getSession();
+   const s=res&&res.data&&res.data.session;
+   if(s)hunterPullFromSupabase(s);
+  }catch(e){}
+ });
  const hunterStore={
   get(key){try{return JSON.parse(localStorage.getItem("bhrHunter_"+key)||"[]")}catch(e){return[]}},
-  set(key,value){try{localStorage.setItem("bhrHunter_"+key,JSON.stringify(value));return true}catch(e){return false}}
+  set(key,value){try{localStorage.setItem("bhrHunter_"+key,JSON.stringify(value));if(!hunterSyncKeys.includes(key))hunterSyncKeys.push(key);hunterPushToSupabase();return true}catch(e){return false}}
  };
  const hunterEsc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
  function hunterOpen(key){
@@ -6829,72 +6895,40 @@ header .bhr-sun-letters:after{
 
 
 
-<style id="bhr-logo-side-crop">
-/* Trim excess side margins inside the existing logo frames without changing their layout. */
-header .brand .bhr-brand-emblem{overflow:hidden!important}
-header .brand .bhr-brand-emblem img{width:100%!important;height:100%!important;object-fit:cover!important;transform:scale(1.18)!important}
-.bhr-primary-monogram{overflow:hidden!important;border-radius:14px!important}
-.bhr-primary-monogram img{width:100%!important;transform:scale(1.12)!important;transform-origin:center!important}
-</style>
-
-
-<style id="bhr-latest-logo-file-fit">
-/* Show the newly uploaded repository logo in full, without trimming its sides. */
-header .brand .bhr-brand-emblem img{
- object-fit:contain!important;object-position:center!important;transform:none!important;
+<style id="bhr-primary-logo-unified">
+/* Unified primary logo sizing, positioning, and entrance animation. */
+.bhr-primary-monogram{
+  width:min(650px,82vw)!important;
+  overflow:hidden!important;
+  border-radius:14px!important;
+  position:relative!important;
+  animation:bhrPrimaryLogoEntrance .78s cubic-bezier(.18,.82,.24,1) both!important;
 }
-.bhr-primary-monogram img{transform:none!important;object-fit:contain!important;}
-</style>
-
-<style id="bhr-primary-logo-height-final">
-/* Reduce only the visible height of the primary logo; keep its 650px frame width. */
-.bhr-primary-monogram{width:min(650px,82vw)!important;overflow:hidden!important}
 .bhr-primary-monogram img{
- width:100%!important;
- height:auto!important;
- transform:scaleY(.72)!important;
- transform-origin:center!important;
+  width:100%!important;
+  height:auto!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  transform:scaleY(.72)!important;
+  transform-origin:center!important;
 }
-@media(max-width:600px){
- .bhr-primary-monogram{width:96vw!important}
-}
-</style>
-<style id="bhr-primary-logo-position-final">
-/* Move the complete primary logo slightly upward without changing its size or header. */
-.bhr-primary-monogram{position:relative!important;top:-80px!important}
-</style>
-
-<style id="bhr-primary-logo-caption-spacing">
-/* Move only the text below the primary logo further upward; keep the logo untouched. */
-.bhr-primary-monogram{margin-bottom:-125px!important}
-@media(max-width:600px){
- .bhr-primary-monogram{margin-bottom:-80px!important}
-}
-</style>
-
-<style id="bhr-primary-logo-entrance">
-/* Fast one-time entrance for the main logo; preserve its final position and dimensions. */
 @keyframes bhrPrimaryLogoEntrance{
   0%{transform:translateX(105vw);opacity:0}
   78%{transform:translateX(-10px);opacity:1}
   100%{transform:translateX(0);opacity:1}
 }
-.bhr-primary-monogram{animation:bhrPrimaryLogoEntrance .78s cubic-bezier(.18,.82,.24,1) both!important}
+@media(min-width:761px){
+  .bhr-primary-monogram{top:-215px!important;margin-bottom:-150px!important}
+}
+@media(max-width:760px){
+  .bhr-primary-monogram{top:-102px!important;margin-bottom:-80px!important}
+}
+@media(max-width:600px){
+  .bhr-primary-monogram{width:96vw!important}
+}
 @media(prefers-reduced-motion:reduce){
   .bhr-primary-monogram{animation:none!important;opacity:1!important;transform:none!important}
 }
-</style>
-
-<style id="bhr-mobile-logo-lower">
-@media(max-width:760px){.bhr-primary-monogram{top:-102px!important}}
-</style>
-
-<style id="bhr-desktop-logo-raise">
-@media(min-width:761px){.bhr-primary-monogram{top:-215px!important}}
-</style>
-
-<style id="bhr-desktop-logo-caption-raise">
-@media(min-width:761px){.bhr-primary-monogram{margin-bottom:-150px!important}}
 </style>
 
 <style id="bhr-light-mode-contrast-and-back-nav">
@@ -7207,6 +7241,7 @@ header .brand .bhr-brand-emblem img{
 
 
 <style id="bhr-market-watch-collapsible-menu">
+/* Unified Market Watch & Hunter Tools collapsible toggle & chevron styling. */
 #bhr-home-market-workspace .bhr-market-watch-toggle{
  display:block!important;position:relative!important;width:100%!important;
  border:1px solid rgba(235,198,111,.82)!important;
@@ -7216,14 +7251,36 @@ header .brand .bhr-brand-emblem img{
 #bhr-home-market-workspace .bhr-market-watch-toggle:focus-visible{
  outline:2px solid #f4d98b!important;outline-offset:3px!important;
 }
-#bhr-home-market-workspace .bhr-market-watch-chevron{
- position:absolute!important;right:15px!important;top:50%!important;
- transform:translateY(-50%)!important;font-size:22px!important;
- line-height:1!important;color:#f5dc9b!important;
- transition:transform .2s ease!important;
+#bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron{
+ position:absolute!important;right:12px!important;top:50%!important;
+ transform:translateY(-50%)!important;
+ box-sizing:border-box!important;
+ width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+ aspect-ratio:1/1!important;flex:0 0 36px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ border-radius:50%!important;
+ background:linear-gradient(145deg,#ffe7a0 0%,#d6a63c 42%,#95651a 100%)!important;
+ border:1px solid #f4d27b!important;
+ box-shadow:inset 1px 1px 3px rgba(255,255,255,.72),inset -2px -2px 4px rgba(83,48,5,.35),0 2px 5px rgba(0,0,0,.38)!important;
+ transition:transform .16s cubic-bezier(.2,.8,.25,1),box-shadow .16s ease!important;
+}
+#bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron svg{
+ display:block!important;width:17px!important;height:17px!important;
+ overflow:visible!important;transform:none!important;
+}
+#bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron svg path{
+ fill:none!important;stroke:#49300a!important;stroke-width:2.5!important;
+ stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+#bhr-home-market-workspace .bhr-market-watch-toggle:focus-visible .bhr-market-watch-chevron{
+ outline:2px solid #f4d98b!important;outline-offset:3px!important;
 }
 #bhr-home-market-workspace .bhr-market-watch-toggle.is-open .bhr-market-watch-chevron{
  transform:translateY(-50%) rotate(180deg)!important;
+}
+#bhr-home-market-workspace .bhr-market-watch-toggle:active .bhr-market-watch-chevron{
+ transform:scale(.91)!important;
+ box-shadow:inset 2px 2px 5px rgba(83,48,5,.42),0 1px 2px rgba(0,0,0,.28)!important;
 }
 #bhr-home-market-workspace .bhr-home-shortcuts[hidden]{display:none!important}
 #bhr-home-market-workspace .bhr-home-shortcuts:not([hidden]){
@@ -7233,138 +7290,10 @@ header .brand .bhr-brand-emblem img{
  from{opacity:0;transform:translateY(-5px)}
  to{opacity:1;transform:translateY(0)}
 }
-</style>
-
-
-<style id="bhr-market-watch-green-arrow-highlight">
-#bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron{
- width:38px!important;height:38px!important;
- display:flex!important;align-items:center!important;justify-content:center!important;
- right:12px!important;top:50%!important;
- border-radius:50%!important;
- color:#062c1b!important;
- font-size:25px!important;font-weight:1000!important;
- line-height:1!important;
- background:linear-gradient(145deg,#8dffc2 0%,#24d878 48%,#07994d 100%)!important;
- border:2px solid rgba(190,255,218,.95)!important;
- box-shadow:0 3px 0 #056b39,0 5px 13px rgba(0,220,112,.42),inset 0 2px 4px rgba(255,255,255,.65)!important;
- text-shadow:0 1px 0 rgba(255,255,255,.35)!important;
- transition:transform .2s ease,box-shadow .2s ease!important;
- animation:bhrMarketWatchArrowPulse 2s ease-in-out infinite;
-}
-#bhr-home-market-workspace .bhr-market-watch-toggle.is-open .bhr-market-watch-chevron{
- transform:translateY(-50%) rotate(180deg)!important;
-}
-#bhr-home-market-workspace .bhr-market-watch-toggle:focus-visible .bhr-market-watch-chevron{
- outline:2px solid #b8ffd4!important;outline-offset:4px!important;
-}
-@keyframes bhrMarketWatchArrowPulse{
- 0%,100%{box-shadow:0 3px 0 #056b39,0 5px 13px rgba(0,220,112,.35),inset 0 2px 4px rgba(255,255,255,.65)}
- 50%{box-shadow:0 3px 0 #056b39,0 6px 19px rgba(0,255,128,.65),inset 0 2px 5px rgba(255,255,255,.75)}
-}
-@media(max-width:760px){
- #bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron{
-  width:36px!important;height:36px!important;right:9px!important;
- }
-}
-@media(prefers-reduced-motion:reduce){
- #bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron{animation:none!important}
-}
-</style>
-
-
-<style id="bhr-market-watch-arrow-svg-correction">
-#bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron{
- box-sizing:border-box!important;
- display:flex!important;align-items:center!important;justify-content:center!important;
-}
-#bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron svg{
- display:block!important;width:21px!important;height:21px!important;
- overflow:visible!important;transform:none!important;
-}
-#bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron svg path{
- fill:none!important;stroke:#063d25!important;stroke-width:3.2!important;
- stroke-linecap:round!important;stroke-linejoin:round!important;
-}
-#bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron{
- transform:translateY(-50%)!important;
-}
-#bhr-home-market-workspace .bhr-market-watch-toggle.is-open .bhr-market-watch-chevron{
- transform:translateY(-50%) rotate(180deg)!important;
-}
-</style>
-
-
-<style id="bhr-market-watch-pillow-button">
-/* Soft, inflated green cushion with a visible squash when pressed. */
-#bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron{
- width:44px!important;height:42px!important;
- border-radius:46% 54% 43% 57% / 53% 46% 54% 47%!important;
- background:
-  radial-gradient(ellipse at 31% 22%,rgba(255,255,255,.92) 0%,rgba(255,255,255,.38) 17%,transparent 39%),
-  linear-gradient(150deg,#a5ffd0 0%,#42e98e 42%,#0ba653 78%,#08783f 100%)!important;
- border:1px solid rgba(220,255,235,.98)!important;
- box-shadow:
-  0 5px 0 #056b39,
-  0 8px 15px rgba(0,190,91,.30),
-  inset 0 3px 5px rgba(255,255,255,.82),
-  inset 0 -4px 7px rgba(0,91,46,.25)!important;
- transition:transform .16s cubic-bezier(.2,.8,.25,1),box-shadow .16s ease,border-radius .16s ease!important;
- animation:bhrPillowFloat 2.8s ease-in-out infinite!important;
-}
-#bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron svg{
- width:20px!important;height:20px!important;
- filter:drop-shadow(0 1px 0 rgba(255,255,255,.32));
-}
-#bhr-home-market-workspace .bhr-market-watch-toggle:active .bhr-market-watch-chevron{
- transform:translateY(calc(-50% + 4px)) scaleX(1.12) scaleY(.76)!important;
- border-radius:50%!important;
- box-shadow:
-  0 1px 0 #056b39,
-  0 2px 5px rgba(0,130,65,.25),
-  inset 0 4px 7px rgba(0,75,38,.22),
-  inset 0 -1px 3px rgba(255,255,255,.58)!important;
- animation:none!important;
-}
-#bhr-home-market-workspace .bhr-market-watch-toggle.is-open .bhr-market-watch-chevron{
- transform:translateY(-50%) rotate(180deg)!important;
-}
-#bhr-home-market-workspace .bhr-market-watch-toggle.is-open:active .bhr-market-watch-chevron{
- transform:translateY(calc(-50% + 4px)) rotate(180deg) scaleX(1.12) scaleY(.76)!important;
-}
-@keyframes bhrPillowFloat{
- 0%,100%{box-shadow:0 5px 0 #056b39,0 8px 15px rgba(0,190,91,.26),inset 0 3px 5px rgba(255,255,255,.82),inset 0 -4px 7px rgba(0,91,46,.25)}
- 50%{box-shadow:0 5px 0 #056b39,0 10px 18px rgba(0,220,105,.38),inset 0 4px 6px rgba(255,255,255,.9),inset 0 -4px 7px rgba(0,91,46,.22)}
-}
-@media(max-width:760px){
- #bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron{
-  width:42px!important;height:40px!important;
- }
-}
-@media(prefers-reduced-motion:reduce){
- #bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron{animation:none!important}
-}
-</style>
-
-<style id="bhr-market-watch-perfect-circle">
-#bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron{
- width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
- aspect-ratio:1/1!important;flex:0 0 36px!important;
- border-radius:50%!important;
- background:linear-gradient(145deg,#ffe7a0 0%,#d6a63c 42%,#95651a 100%)!important;
- border:1px solid #f4d27b!important;
- box-shadow:inset 1px 1px 3px rgba(255,255,255,.72),inset -2px -2px 4px rgba(83,48,5,.35),0 2px 5px rgba(0,0,0,.38)!important;
-}
-#bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron svg{width:17px!important;height:17px!important}
-#bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron svg path{stroke:#49300a!important;stroke-width:2.5!important}
-#bhr-home-market-workspace .bhr-market-watch-toggle:active .bhr-market-watch-chevron{
- transform:scale(.91)!important;
- box-shadow:inset 2px 2px 5px rgba(83,48,5,.42),0 1px 2px rgba(0,0,0,.28)!important;
-}
 @media(max-width:760px){
  #bhr-home-market-workspace .bhr-market-watch-toggle .bhr-market-watch-chevron{
   width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;
-  flex-basis:34px!important;aspect-ratio:1/1!important;border-radius:50%!important;
+  flex-basis:34px!important;right:9px!important;
  }
 }
 </style>
