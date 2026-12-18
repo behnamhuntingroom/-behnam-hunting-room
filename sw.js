@@ -1,4 +1,4 @@
-const CACHE_NAME = "bhr-pwa-v5";
+const CACHE_NAME = "bhr-pwa-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -10,7 +10,13 @@ const APP_SHELL = [
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_SHELL))
+      .then(cache => Promise.all(
+        APP_SHELL.map(url =>
+          fetch(url, { cache: "reload" })
+            .then(res => (res && res.ok ? cache.put(url, res) : null))
+            .catch(() => null)
+        )
+      ))
       .then(() => self.skipWaiting())
   );
 });
@@ -33,13 +39,30 @@ self.addEventListener("fetch", event => {
 
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
+      fetch(request.url, { cache: "no-store" })
         .then(response => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put("./index.html", copy));
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put("./index.html", copy));
+          }
           return response;
         })
         .catch(() => caches.match("./index.html").then(cached => cached || caches.match("./")))
+    );
+    return;
+  }
+
+  if (url.pathname.endsWith(".js") || url.pathname.endsWith(".webmanifest")) {
+    event.respondWith(
+      fetch(request, { cache: "no-store" })
+        .then(response => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request))
     );
     return;
   }

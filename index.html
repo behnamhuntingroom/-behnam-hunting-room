@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>اتاق شکار بهنام | BEHNAM HUNTING ROOM</title>
 <meta name="description" content="اتاق شکار بهنام؛ تحلیل، آموزش و بررسی بازارهای مالی">
 <link rel="canonical" href="https://behnamhunter.ir/">
@@ -3207,7 +3210,15 @@ document.querySelectorAll("#bhr-upgrade button").forEach(b=>{
 /* Register the installable mobile app service worker */
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   window.addEventListener("load", () => {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController || refreshing) return;
+      refreshing = true;
+      location.reload();
+    });
     navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" })
+      .then(reg => { if (reg && typeof reg.update === "function") reg.update().catch(() => {}); })
       .catch(error => console.warn("BHR service worker registration failed:", error));
   });
 }
