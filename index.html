@@ -1478,6 +1478,27 @@ header .brand:hover .bhr-brand-emblem{
   </div>
   <div class="bhr-price-status"><span id="bhrPriceUpdated">در حال اتصال به منبع قیمت...</span><span>منابع: <a href="https://wallex.ir/" target="_blank" rel="noopener">Wallex</a> و <a href="https://nerkhara.com/" target="_blank" rel="noopener">NerkhAra</a> · دریافت خودکار هر ۳۰ ثانیه</span></div>
 </section>
+<section id="bhrHomeTvChartSection" class="bhr-home-tv-section" aria-label="چارت زنده تریدینگ‌ویو">
+  <div class="bhr-home-tv-head">
+    <div class="bhr-home-tv-title-wrap">
+      <span class="bhr-home-tv-title" data-fa="LIVE TRADINGVIEW CHART | چارت زنده تریدینگ‌ویو" data-en="LIVE TRADINGVIEW CHART">LIVE TRADINGVIEW CHART | چارت زنده تریدینگ‌ویو</span>
+      <small data-fa="امکان جستجو و تغییر نماد، تایم‌فریم و ابزارهای تحلیلی مستقیم روی چارت" data-en="Search any symbol, change timeframe, and use analysis tools directly on the chart">امکان جستجو و تغییر نماد، تایم‌فریم و ابزارهای تحلیلی مستقیم روی چارت</small>
+    </div>
+    <span id="bhrHomeTvActiveSymbol" class="bhr-home-tv-badge" dir="ltr">OANDA:XAUUSD</span>
+  </div>
+  <div class="bhr-home-tv-symbols" role="tablist" aria-label="انتخاب سریع نماد چارت">
+    <button type="button" class="bhr-home-tv-symbol-btn is-active" data-tv-symbol="OANDA:XAUUSD">طلا · XAUUSD</button>
+    <button type="button" class="bhr-home-tv-symbol-btn" data-tv-symbol="BINANCE:BTCUSDT">بیت‌کوین · BTC</button>
+    <button type="button" class="bhr-home-tv-symbol-btn" data-tv-symbol="BINANCE:ETHUSDT">اتریوم · ETH</button>
+    <button type="button" class="bhr-home-tv-symbol-btn" data-tv-symbol="CME_MINI:NQ1!">نزدک · NASDAQ</button>
+    <button type="button" class="bhr-home-tv-symbol-btn" data-tv-symbol="OANDA:EURUSD">یورو/دلار · EURUSD</button>
+    <button type="button" class="bhr-home-tv-symbol-btn" data-tv-symbol="OANDA:XAGUSD">نقره · XAGUSD</button>
+    <button type="button" class="bhr-home-tv-symbol-btn" data-tv-symbol="TVC:UKOIL">نفت برنت · UKOIL</button>
+  </div>
+  <div class="bhr-home-tv-frame">
+    <div id="bhrHomeTvWidgetHost" class="bhr-home-tv-host"></div>
+  </div>
+</section>
 
 
 <section id="markets">
@@ -3389,6 +3410,7 @@ heatmap.insertAdjacentHTML("beforeend", `
 const move=(node,target)=>{if(node&&target)target.append(node)};
 move($("home"),home);
 move(document.querySelector(".bhr-price-banner"),home);
+move(document.getElementById("bhrHomeTvChartSection"),home);
 const marketsSection=$("markets");
 const workspace=marketsSection&&marketsSection.querySelector(".market-workspace");
 if(marketsSection){
@@ -7892,3 +7914,224 @@ body:before{
   }
 }
 </style>
+
+<style id="bhr-home-tv-chart-style">
+.bhr-home-tv-section{
+  width:min(1120px,92%);
+  margin:0 auto 28px;
+  padding:16px 20px 18px;
+  border-radius:18px;
+  border:1px solid rgba(91,163,255,.32);
+  background:radial-gradient(ellipse at 50% 0,rgba(35,139,255,.16),transparent 72%),linear-gradient(155deg,rgba(10,22,42,.95),rgba(6,13,26,.98));
+  box-shadow:0 16px 38px rgba(0,0,0,.46),inset 0 1px 0 rgba(125,186,255,.14);
+  position:relative;
+  z-index:2;
+}
+.bhr-home-tv-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.bhr-home-tv-title-wrap{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+.bhr-home-tv-title{
+  color:#7dbaff;
+  font-weight:900;
+  font-size:15px;
+  letter-spacing:.2px;
+}
+.bhr-home-tv-title-wrap small{
+  color:#9bb2ce;
+  font-size:11px;
+}
+.bhr-home-tv-badge{
+  padding:5px 11px;
+  border-radius:999px;
+  border:1px solid rgba(53,208,127,.4);
+  background:rgba(53,208,127,.12);
+  color:#6be3a4;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.4px;
+}
+.bhr-home-tv-symbols{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:12px;
+}
+.bhr-home-tv-symbol-btn{
+  appearance:none;
+  border:1px solid rgba(91,163,255,.26);
+  background:rgba(13,30,56,.78);
+  color:#dbe9fb;
+  padding:7px 12px;
+  border-radius:10px;
+  font-family:inherit;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  transition:transform .2s ease,border-color .2s ease,background .2s ease,color .2s ease;
+}
+.bhr-home-tv-symbol-btn:hover{
+  transform:translateY(-1px);
+  border-color:rgba(125,186,255,.65);
+  background:rgba(21,47,84,.92);
+}
+.bhr-home-tv-symbol-btn.is-active{
+  border-color:rgba(53,208,127,.72);
+  background:linear-gradient(135deg,rgba(24,132,96,.38),rgba(26,95,180,.38));
+  color:#ffffff;
+  box-shadow:0 4px 14px rgba(16,185,129,.22);
+}
+.bhr-home-tv-frame{
+  width:100%;
+  height:540px;
+  border-radius:14px;
+  overflow:hidden;
+  border:1px solid rgba(91,163,255,.22);
+  background:#081325;
+}
+.bhr-home-tv-host,
+.bhr-home-tv-host .tradingview-widget-container,
+.bhr-home-tv-host .tradingview-widget-container__widget,
+.bhr-home-tv-host iframe{
+  width:100%!important;
+  height:100%!important;
+  display:block;
+}
+:root[data-theme="light"] .bhr-home-tv-section{
+  border:1px solid rgba(59,130,246,.22);
+  background:radial-gradient(ellipse at 50% 0,rgba(59,130,246,.09),transparent 72%),linear-gradient(155deg,rgba(255,255,255,.97),rgba(240,246,255,.95));
+  box-shadow:0 14px 32px rgba(15,34,66,.08),inset 0 1px 0 rgba(255,255,255,.85);
+}
+:root[data-theme="light"] .bhr-home-tv-title{color:#1d4ed8}
+:root[data-theme="light"] .bhr-home-tv-title-wrap small{color:#4b6280}
+:root[data-theme="light"] .bhr-home-tv-badge{
+  border-color:rgba(16,185,129,.35);
+  background:rgba(16,185,129,.1);
+  color:#047857;
+}
+:root[data-theme="light"] .bhr-home-tv-symbol-btn{
+  border-color:rgba(59,130,246,.24);
+  background:#f3f8ff;
+  color:#1e3a5f;
+}
+:root[data-theme="light"] .bhr-home-tv-symbol-btn:hover{
+  border-color:rgba(37,99,235,.55);
+  background:#e6f0ff;
+}
+:root[data-theme="light"] .bhr-home-tv-symbol-btn.is-active{
+  border-color:#059669;
+  background:linear-gradient(135deg,#059669,#2563eb);
+  color:#ffffff;
+}
+:root[data-theme="light"] .bhr-home-tv-frame{
+  border-color:rgba(59,130,246,.2);
+  background:#ffffff;
+}
+@media(max-width:760px){
+  .bhr-home-tv-section{
+    width:calc(100% - 24px);
+    margin:12px auto 16px;
+    padding:13px;
+    border-radius:15px;
+  }
+  .bhr-home-tv-frame{height:410px}
+}
+@media(max-width:600px){
+  .bhr-home-tv-section{
+    width:calc(100% - 20px);
+    margin:8px auto 14px;
+    padding:11px;
+  }
+  .bhr-home-tv-title{font-size:13px}
+  .bhr-home-tv-symbol-btn{padding:6px 9px;font-size:11px}
+  .bhr-home-tv-frame{height:350px}
+}
+</style>
+
+<script id="bhr-home-tv-chart-script">
+(() => {
+  const host = document.getElementById("bhrHomeTvWidgetHost");
+  const badge = document.getElementById("bhrHomeTvActiveSymbol");
+  const buttons = Array.from(document.querySelectorAll(".bhr-home-tv-symbol-btn"));
+  if (!host) return;
+
+  let currentSymbol = "OANDA:XAUUSD";
+  let lastTheme = null;
+
+  function getTvTheme() {
+    return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+  }
+
+  function renderChart(symbol) {
+    currentSymbol = symbol || currentSymbol;
+    const tvTheme = getTvTheme();
+    lastTheme = tvTheme;
+
+    if (badge) badge.textContent = currentSymbol;
+    buttons.forEach(btn => {
+      btn.classList.toggle("is-active", btn.dataset.tvSymbol === currentSymbol);
+    });
+
+    host.innerHTML = "";
+    const container = document.createElement("div");
+    container.className = "tradingview-widget-container";
+
+    const widgetDiv = document.createElement("div");
+    widgetDiv.className = "tradingview-widget-container__widget";
+    container.appendChild(widgetDiv);
+
+    const script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+    script.async = true;
+    script.text = JSON.stringify({
+      autosize: true,
+      symbol: currentSymbol,
+      interval: "60",
+      timezone: "Asia/Tehran",
+      theme: tvTheme,
+      style: "1",
+      locale: "en",
+      backgroundColor: tvTheme === "light" ? "#ffffff" : "#081325",
+      gridColor: tvTheme === "light" ? "rgba(15, 23, 42, 0.06)" : "rgba(125, 186, 255, 0.08)",
+      allow_symbol_change: true,
+      hide_side_toolbar: false,
+      withdateranges: true,
+      save_image: true,
+      calendar: false,
+      support_host: "https://www.tradingview.com"
+    });
+
+    container.appendChild(script);
+    host.appendChild(container);
+  }
+
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const sym = btn.dataset.tvSymbol;
+      if (!sym || sym === currentSymbol) return;
+      renderChart(sym);
+    });
+  });
+
+  const themeObserver = new MutationObserver(() => {
+    const nextTheme = getTvTheme();
+    if (nextTheme !== lastTheme) renderChart(currentSymbol);
+  });
+  themeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"]
+  });
+
+  renderChart(currentSymbol);
+})();
+</script>
