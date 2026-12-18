@@ -7628,6 +7628,44 @@ body:before{
 #bhr-upgrade .bhr-up-card{
   background:linear-gradient(145deg,rgba(18,39,62,.96),rgba(9,23,40,.96))!important;
 }
+:root:not([data-theme="light"]) .bhr-price-banner{
+  border-color:rgba(75,153,226,.38)!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(54,132,202,.24),transparent 70%),
+    radial-gradient(ellipse at 86% 88%,rgba(16,185,129,.11),transparent 46%),
+    linear-gradient(145deg,rgba(19,42,68,.95),rgba(8,21,38,.97))!important;
+  box-shadow:0 14px 36px rgba(2,10,22,.65),inset 0 1px 0 rgba(155,207,255,.16)!important;
+}
+:root:not([data-theme="light"]) .bhr-price-banner .bhr-price-head{
+  color:#9bcfff!important;
+}
+:root:not([data-theme="light"]) .bhr-price-banner .bhr-price-head small{
+  color:#a9bbce!important;
+}
+:root:not([data-theme="light"]) .bhr-price-banner .bhr-price-item{
+  border-color:rgba(75,153,226,.28)!important;
+  background:linear-gradient(145deg,rgba(25,53,84,.65),rgba(11,27,47,.72))!important;
+}
+:root:not([data-theme="light"]) .bhr-price-banner .bhr-price-item:before{
+  background:linear-gradient(90deg,transparent,rgba(155,207,255,.08),rgba(200,229,255,.18),rgba(155,207,255,.08),transparent)!important;
+}
+:root:not([data-theme="light"]) .bhr-price-banner .bhr-price-item:hover{
+  border-color:rgba(88,170,255,.74)!important;
+  box-shadow:0 10px 24px rgba(0,0,0,.35),0 0 18px rgba(88,170,255,.18)!important;
+}
+:root:not([data-theme="light"]) .bhr-price-banner .bhr-price-item span{
+  color:#e4f0ff!important;
+  text-shadow:0 0 12px rgba(88,170,255,.18)!important;
+}
+:root:not([data-theme="light"]) .bhr-price-banner .bhr-price-item small:not(.bhr-world-price){
+  color:#9ab0c7!important;
+}
+:root:not([data-theme="light"]) .bhr-price-banner .bhr-price-status{
+  color:#9ab0c7!important;
+}
+:root:not([data-theme="light"]) .bhr-price-banner .bhr-price-status a{
+  color:#7cc0ff!important;
+}
 :root[data-theme="light"]{
   --gold:#1769aa;
   --gold2:#155b91;
@@ -7651,6 +7689,46 @@ body:before{
   color:#e8f4ff!important;
   border-color:#5c9ed3!important;
   background:linear-gradient(135deg,#245b87,#17436a 55%,#12334f)!important;
+}
+:root[data-theme="light"] .bhr-price-banner{
+  border-color:rgba(36,105,164,.30)!important;
+  background:radial-gradient(ellipse at 50% 0%,rgba(88,170,255,.16),transparent 70%),linear-gradient(145deg,#ffffff,#e8f0f8)!important;
+  box-shadow:0 12px 30px rgba(23,43,64,.10),inset 0 1px 0 #fff!important;
+}
+:root[data-theme="light"] .bhr-price-banner .bhr-price-head{
+  color:#155b91!important;
+}
+:root[data-theme="light"] .bhr-price-banner .bhr-price-head small{
+  color:#53677b!important;
+}
+:root[data-theme="light"] .bhr-price-banner .bhr-price-item{
+  border-color:rgba(36,105,164,.22)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(232,240,248,.88))!important;
+}
+:root[data-theme="light"] .bhr-price-banner .bhr-price-item:hover{
+  border-color:rgba(23,105,170,.62)!important;
+  box-shadow:0 10px 22px rgba(23,43,64,.12)!important;
+}
+:root[data-theme="light"] .bhr-price-banner .bhr-price-item span{
+  color:#172b40!important;
+  text-shadow:none!important;
+}
+:root[data-theme="light"] .bhr-price-banner .bhr-price-item small:not(.bhr-world-price){
+  color:#53677b!important;
+}
+:root[data-theme="light"] .bhr-price-banner .bhr-price-status{
+  color:#53677b!important;
+}
+:root[data-theme="light"] .bhr-price-banner .bhr-price-status a{
+  color:#1769aa!important;
+}
+:root[data-theme="light"] .bhr-price-banner :is(#bhrUsdtPrice,#bhrBtcPrice,#bhrGoldPrice,#bhrSilverPrice,#bhrBrentToman){
+  color:#087443!important;
+  text-shadow:none!important;
+}
+:root[data-theme="light"] .bhr-price-banner :is(#bhrUsdtWorld,#bhrBtcWorld,#bhrGoldWorld,#bhrSilverWorld,#bhrBrentPrice){
+  color:#155b91!important;
+  text-shadow:none!important;
 }
 
 /* BHR full-site navy gradient + non-repeating bespoke trading/radar backdrop.
